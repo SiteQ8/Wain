@@ -85,7 +85,7 @@ bookings/{bookingId}
 ├── total_price: number
 ├── coupon_code: string (optional)
 ├── discount: number
-├── payment_method: string ("knet" | "card" | "cash" | "tap")
+├── payment_method: string ("debit" | "card" | "cash" | "gateway")
 ├── payment_status: string ("pending" | "paid" | "refunded")
 ├── notes: string
 ├── created_at: timestamp

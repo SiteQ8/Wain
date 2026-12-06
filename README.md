@@ -51,11 +51,17 @@
 - **Analytics**: Bookings, revenue, popular areas, top-rated
 
 ### Payments
-- MyFatoorah / Tap Payments integration
-- KNET national debit
+- Payment gateway integration
+- Debit card
 - Cash on arrival (admin toggle)
 
 ---
+
+## Demo data
+
+Demo data: the results shown here are hardcoded samples that only show how the tool works. Every brand, domain and organisation in them is fictional. This covers the listings, bookings, users and figures in the app and in the admin dashboard.
+
+بيانات تجريبية: النتائج المعروضة هنا عينات ثابتة مضمّنة في الشيفرة لتوضيح طريقة عمل الأداة فقط، وكل العلامات التجارية والنطاقات والجهات الواردة فيها وهمية.
 
 ## 15 Demo Listings
 
