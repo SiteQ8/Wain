@@ -1,4 +1,4 @@
-# Wain App — Firestore Database Schema
+# Database of Wain on Firestore
 
 ## Collections
 
@@ -112,7 +112,7 @@ coupons/{couponId}
 ├── min_order: number
 ├── max_uses: number
 ├── used_count: number
-├── listing_id: string (optional — null = all)
+├── listing_id: string (optional, null means all)
 ├── active: boolean
 ├── expires_at: timestamp
 ├── created_at: timestamp

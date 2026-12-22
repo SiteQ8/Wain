@@ -1,708 +1,245 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" id="root">
+<html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#6366f1">
-<title>Wain | وين — Kuwait Kids Activities</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='85'>🎯</text></svg>">
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>وين: أماكن الأطفال في الكويت</title>
+<meta name="description" content="نموذج تجريبي لتطبيق يبحث فيه الأهالي في الكويت عن حضانة أو ناد صيفي أو نشاط أو مربية ثم يحجزون. A demo of an app for finding and booking places for children in Kuwait.">
+<meta property="og:title" content="وين: أماكن الأطفال في الكويت">
+<meta property="og:description" content="A demo of an app for finding and booking nurseries, summer clubs, activities and babysitters in Kuwait.">
+<meta name="theme-color" content="#fbf8f2">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="stylesheet" href="style.css">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--primary:#6366f1;--primary2:#818cf8;--primary3:#4f46e5;--bg:#faf8ff;--card:#fff;--border:#f0ecff;--sh:0 2px 12px rgba(99,102,241,.06);
---pink:#ec4899;--green:#10b981;--amber:#f59e0b;--sky:#0ea5e9;--red:#ef4444;
---tx:#1e1b4b;--t2:#64748b;--t3:#94a3b8;--r:16px;--nav:60px;--max:430px}
-html{font-size:16px}body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;max-width:var(--max);margin:0 auto;overflow-x:hidden}
-[dir="ltr"] body{font-family:'Inter','Tajawal',sans-serif}
+main { padding-block-start: 48px; }
+.featured, .offer { margin-block-start: 72px; }
+.head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px; margin-block-end: 24px; }
 
-.pg{display:none;padding-bottom:calc(var(--nav) + 10px);min-height:100vh}.pg.on{display:block}
-.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:var(--max);background:#fff;border-top:1px solid var(--border);display:flex;height:var(--nav);padding-bottom:env(safe-area-inset-bottom);z-index:100}
-.nav-i{flex:1;text-align:center;padding:8px 0;cursor:pointer}.nav-i .ic{font-size:1.3rem;display:block;transition:transform .1s}.nav-i.on .ic{transform:scale(1.1)}.nav-i .lb{font-size:.55rem;display:block;margin-top:2px;color:var(--t3)}.nav-i.on .lb{color:var(--primary);font-weight:700}
+/* the tabs: in the head on a desk, at the foot of the screen on a phone */
+.tabs { display: flex; gap: 28px; }
+.tabs a { display: inline-flex; align-items: center; gap: 8px; min-height: 72px; color: var(--soft); text-decoration: none; border-block-end: 3px solid transparent; border-block-start: 3px solid transparent; }
+.tabs a:hover { color: var(--ink); }
+.tabs a[aria-current] { color: var(--ink); font-weight: 600; border-block-end-color: var(--violet); }
+.tabs .icon { display: none; }
 
-/* HERO */
-.hero{background:linear-gradient(135deg,#6366f1,#818cf8,#a78bfa);padding:24px 16px 28px;color:#fff;border-radius:0 0 28px 28px;margin-bottom:-14px;position:relative;z-index:2}
-.hero::after{content:'';position:absolute;bottom:-14px;left:0;right:0;height:28px;background:var(--bg);border-radius:28px 28px 0 0}
-.hero-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
-.hero-hello{font-size:.78rem;opacity:.8}.hero-name{font-size:1.2rem;font-weight:900}
-.hero-actions{display:flex;gap:8px}
-.hero-btn{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.15);border:none;display:flex;align-items:center;justify-content:center;font-size:1rem;cursor:pointer;position:relative}
-.hero-badge{position:absolute;top:-2px;right:-2px;width:14px;height:14px;border-radius:50%;background:var(--red);font-size:.5rem;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+/* home */
+.hero { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 40px 64px; align-items: center; }
+.hero h1 { font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem); line-height: 1.45; }
+.hero .lead { margin-block: 16px 32px; max-width: 40ch; font-size: 1.125rem; color: var(--soft); }
+.finder { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.finder .btn { align-self: end; }
+.kinds { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.kinds a { display: grid; grid-template-rows: 1fr auto; gap: 16px; height: 100%; min-height: 208px; padding: 20px; border-radius: 12px; background: var(--tint); color: var(--ink); text-decoration: none; }
+.kinds a:hover strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .25em; }
+.kinds .pic { width: 88px; height: 88px; justify-self: end; }
+.kinds strong { display: block; font-size: 1.125rem; line-height: 1.4; }
+.kinds small { color: var(--ink); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 32px 20px; }
+.tile .pic-box { aspect-ratio: 4 / 3; margin-block-end: 12px; }
+.pic-box { display: grid; place-items: center; border-radius: 12px; background: var(--tint); }
+.pic-box .pic { width: 46%; max-width: 128px; height: auto; }
+.tile h3 a, .row h2 a { color: var(--ink); text-decoration: none; }
+.tile h3 a:hover, .row h2 a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+.price { font-weight: 600; }
+.rating { display: flex; align-items: center; gap: 6px; }
+.rating .icon { width: 18px; height: 18px; color: var(--star); }
+.offer { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 24px 40px; padding: 32px; border-radius: 12px; background: var(--sun); }
+.offer p { margin-block-start: 6px; max-width: 56ch; }
+.offer .btn { background: var(--ink); border-color: var(--ink); }
 
-.search-bar{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.2);backdrop-filter:blur(8px);border-radius:14px;padding:11px 16px;cursor:pointer}
-.search-bar .ico{font-size:1rem;opacity:.7}.search-bar .txt{font-size:.85rem;opacity:.6;flex:1}
+/* the list of places */
+.shelf { display: grid; grid-template-columns: 264px minmax(0, 1fr); gap: 32px 56px; align-items: start; }
+.filters { display: grid; gap: 20px; position: sticky; top: 96px; }
+.row { display: grid; grid-template-columns: 112px minmax(0, 1fr) auto 48px; gap: 8px 20px; align-items: center; padding-block: 20px; border-block-end: 1px solid var(--line); }
+.row:first-child { padding-block-start: 0; }
+.row .pic-box { width: 112px; height: 84px; }
+.row .pic-box .pic { width: 56px; }
+.row h2 { font-size: 1.125rem; }
+.row .side { text-align: end; }
+.row .side .rating { justify-content: flex-end; }
+.save { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; background: none; color: var(--violet); cursor: pointer; }
+.save[aria-pressed='true'] .icon { fill: var(--violet); }
+.empty { padding-block: 40px; max-width: 52ch; }
+.empty h1 { margin-block-end: 12px; }
+.empty p + p { margin-block-start: 8px; }
+.empty .btn { margin-block-start: 20px; }
 
-/* CATEGORIES */
-.cats{display:flex;justify-content:space-around;padding:22px 16px 12px}
-.cat-i{text-align:center;cursor:pointer;width:70px}
-.cat-ic{width:54px;height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin:0 auto 6px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
-.cat-lb{font-size:.62rem;font-weight:600;color:var(--t2)}
+/* one place, and the booking form beside its summary */
+.back { display: inline-flex; align-items: center; min-height: 44px; margin-block-end: 12px; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) 368px; gap: 40px 64px; align-items: start; }
+.split .pic-box { height: 280px; margin-block-end: 28px; }
+.split .pic-box .pic { width: 144px; max-width: none; }
+.split section + section { margin-block-start: 40px; }
+.split h2 { margin-block-end: 12px; }
+.panel { position: sticky; top: 96px; padding: 24px; border-radius: 12px; background: var(--raised); border: 1px solid var(--line); }
+.panel .btn { width: 100%; margin-block-start: 12px; }
+.panel h2 { font-size: 1.125rem; }
+.panel .btn + .meta { margin-block-start: 12px; }
+.facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 24px; }
+.facts dt { color: var(--soft); }
+.lines > * { display: flex; justify-content: space-between; gap: 16px; padding-block: 10px; border-block-end: 1px solid var(--line); }
+.lines > :last-child { border-block-end: 0; }
+.lines dd { text-align: end; font-weight: 600; }
+.ticks { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 8px 20px; }
+.ticks li { display: flex; align-items: center; gap: 10px; }
+.ticks .icon { color: var(--good); }
+.quote { padding-block: 16px; border-block-end: 1px solid var(--line); }
+.quote:last-child { border-block-end: 0; }
+.quote .rating { margin-block-start: 4px; }
+.form { display: grid; gap: 32px; }
+.form legend { padding: 0; margin-block-end: 8px; font-size: 1.125rem; font-weight: 600; }
+.choice { display: flex; align-items: center; gap: 12px; min-height: 52px; border-block-end: 1px solid var(--line); cursor: pointer; }
+.choice span + span { margin-inline-start: auto; font-weight: 600; }
+.pairs { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.pairs + .error { margin-block-start: 8px; }
+.with-button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: end; }
 
-/* SECTION */
-.sec{padding:4px 16px}.sec-t{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.sec-t h3{font-size:1rem;font-weight:800}.sec-t a{font-size:.72rem;color:var(--primary);text-decoration:none;font-weight:600}
+/* bookings and the account */
+.booking { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 8px 20px; padding-block: 20px; border-block-end: 1px solid var(--line); }
+.booking .pic-box { width: 72px; height: 72px; }
+.booking .pic-box .pic { width: 40px; }
+.booking h2 { font-size: 1.125rem; }
+.booking .side { text-align: end; }
+.booking form { grid-column: 2 / -1; display: grid; gap: 16px; max-width: 560px; margin-block-start: 8px; }
+.stars { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.account { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px 64px; }
+.account section { margin: 0; }
+.account h2 { margin-block-end: 12px; }
+.list li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 20px; padding-block: 12px; border-block-end: 1px solid var(--line); }
+.add { display: grid; grid-template-columns: minmax(0, 1fr) 128px auto; gap: 12px; align-items: end; margin-block-start: 20px; }
+details { border-block-end: 1px solid var(--line); }
+summary { padding-block: 14px; font-weight: 600; cursor: pointer; }
+details p { padding-block-end: 16px; max-width: 62ch; color: var(--soft); }
 
-/* LISTING CARD */
-.lcard{background:var(--card);border-radius:18px;overflow:hidden;margin-bottom:12px;box-shadow:var(--sh);cursor:pointer;border:1px solid var(--border)}
-.lcard-img{height:160px;background-size:cover;background-position:center;position:relative}
-.lcard-badge{position:absolute;top:10px;left:10px;padding:4px 10px;border-radius:8px;font-size:.6rem;font-weight:700;color:#fff}
-[dir="ltr"] .lcard-badge{left:auto;right:10px}
-.lcard-fav{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;font-size:.9rem;cursor:pointer;border:none}
-[dir="ltr"] .lcard-fav{right:auto;left:10px}
-.lcard-body{padding:12px 14px}
-.lcard-type{font-size:.55rem;color:var(--primary);font-weight:700;text-transform:uppercase;letter-spacing:.5px}
-.lcard-name{font-size:.95rem;font-weight:800;margin-top:2px}
-.lcard-loc{font-size:.68rem;color:var(--t2);margin-top:3px;display:flex;align-items:center;gap:4px}
-.lcard-row{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
-.lcard-rating{display:flex;align-items:center;gap:3px;font-size:.72rem;font-weight:600}
-.lcard-price{font-size:.88rem;font-weight:800;color:var(--primary)}
-.lcard-tags{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}
-.lcard-tag{font-size:.52rem;padding:2px 8px;border-radius:6px;background:#f0ecff;color:var(--primary);font-weight:600}
+/* signing in */
+#sign { width: min(440px, calc(100% - 32px)); padding: 28px; border: 0; border-radius: 12px; background: var(--raised); color: var(--ink); }
+#sign::backdrop { background: var(--shade); }
+#sign form { display: grid; gap: 20px; }
+#sign p { margin-block-start: 6px; color: var(--soft); }
+#sign .go { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
 
-/* FEATURED SLIDER */
-.featured{display:flex;gap:12px;overflow-x:auto;padding:0 16px 10px;-webkit-overflow-scrolling:touch}
-.featured::-webkit-scrollbar{display:none}
-.feat-card{flex:0 0 auto;width:280px;height:150px;border-radius:18px;overflow:hidden;position:relative;cursor:pointer;background-size:cover;background-position:center}
-.feat-overlay{position:absolute;inset:0;background:linear-gradient(transparent,rgba(0,0,0,.7));display:flex;flex-direction:column;justify-content:flex-end;padding:14px}
-.feat-badge{position:absolute;top:10px;right:10px;padding:4px 10px;border-radius:8px;background:var(--primary);color:#fff;font-size:.55rem;font-weight:700}
-[dir="ltr"] .feat-badge{right:auto;left:10px}
-.feat-name{font-size:.95rem;font-weight:800;color:#fff}
-.feat-meta{font-size:.65rem;color:rgba(255,255,255,.8);margin-top:2px}
-
-/* DETAIL PAGE */
-.detail-hero{height:240px;background-size:cover;background-position:center;position:relative}
-.detail-overlay{position:absolute;inset:0;background:linear-gradient(transparent 50%,rgba(0,0,0,.7))}
-.detail-back{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.85);border:none;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center}
-[dir="ltr"] .detail-back{right:auto;left:14px}
-.detail-body{padding:0 16px;margin-top:-40px;position:relative;z-index:2}
-.detail-card{background:var(--card);border-radius:18px;padding:18px;box-shadow:0 4px 20px rgba(0,0,0,.08)}
-.detail-type{font-size:.55rem;color:var(--primary);font-weight:700;text-transform:uppercase}
-.detail-name{font-size:1.3rem;font-weight:900;margin-top:2px}
-.detail-loc{font-size:.75rem;color:var(--t2);margin-top:4px}
-.detail-stats{display:flex;gap:16px;margin-top:10px}
-.detail-stat{font-size:.72rem;display:flex;align-items:center;gap:4px;color:var(--t2)}
-.detail-stat b{color:var(--tx)}
-
-.detail-section{padding:0 16px;margin-top:16px}
-.detail-section h4{font-size:.88rem;font-weight:800;margin-bottom:8px}
-
-.facility-grid{display:flex;gap:8px;flex-wrap:wrap}
-.facility{display:flex;align-items:center;gap:5px;padding:6px 12px;background:#f0ecff;border-radius:10px;font-size:.68rem;font-weight:600;color:var(--primary)}
-
-.pkg-card{background:var(--card);border:2px solid var(--border);border-radius:14px;padding:14px;margin-bottom:8px;cursor:pointer}
-.pkg-card.on{border-color:var(--primary);background:#faf8ff}
-.pkg-name{font-size:.85rem;font-weight:700}.pkg-price{font-size:1.1rem;font-weight:900;color:var(--primary);margin-top:2px}
-.pkg-dur{font-size:.65rem;color:var(--t2)}
-
-.action-bar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:var(--max);padding:10px 16px;background:#fff;border-top:1px solid var(--border);display:flex;gap:10px;z-index:100}
-.action-btn{flex:1;padding:14px;border-radius:14px;border:none;font-size:.9rem;font-weight:800;cursor:pointer;font-family:inherit;text-align:center}
-.btn-primary{background:var(--primary);color:#fff;box-shadow:0 4px 16px rgba(99,102,241,.3)}
-.btn-wa{background:#25d366;color:#fff}
-.btn-call{background:var(--sky);color:#fff}
-.btn-outline{background:#fff;border:2px solid var(--primary);color:var(--primary)}
-
-/* OFFERS */
-.offer-banner{margin:0 16px 12px;border-radius:16px;padding:16px;position:relative;overflow:hidden;cursor:pointer}
-.offer-banner::before{content:'';position:absolute;top:-20px;right:-20px;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,.1)}
-
-/* PROFILE */
-.prof-header{background:linear-gradient(135deg,var(--primary),var(--primary2));padding:30px 16px;color:#fff;text-align:center;border-radius:0 0 28px 28px}
-.prof-avatar{width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto 10px;border:3px solid rgba(255,255,255,.3)}
-.prof-name{font-size:1.2rem;font-weight:900}
-.prof-phone{font-size:.75rem;opacity:.7;margin-top:2px}
-.prof-kids{display:flex;gap:8px;justify-content:center;margin-top:12px}
-.prof-kid{padding:6px 14px;border-radius:20px;background:rgba(255,255,255,.15);font-size:.7rem;font-weight:600}
-
-.menu-item{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--card);border-bottom:1px solid var(--border);cursor:pointer}
-.menu-ico{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
-.menu-lbl{font-size:.88rem;font-weight:600;flex:1}
-.menu-arr{color:var(--t3);font-size:.8rem}
-
-@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-.lcard,.feat-card,.pkg-card,.menu-item{animation:fadeUp .25s ease both}
-::-webkit-scrollbar{width:0}
+@media (max-width: 1080px) {
+  .tabs { gap: 20px; }
+  .hero { grid-template-columns: 1fr; }
+  .kinds { grid-template-columns: repeat(4, 1fr); }
+  .kinds a { min-height: 176px; padding: 16px; }
+  .kinds .pic { width: 72px; height: 72px; }
+  .split { grid-template-columns: minmax(0, 1fr) 312px; gap: 32px 40px; }
+}
+@media (max-width: 860px) {
+  body { padding-block-end: 68px; }
+  main { padding-block-start: 28px; }
+  .featured, .offer { margin-block-start: 48px; }
+  .foot { margin-block-start: 48px; }
+  .tabs { position: fixed; inset-inline: 0; inset-block-end: 0; z-index: 6; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; background: var(--raised); border-block-start: 1px solid var(--line); }
+  .tabs a { flex-direction: column; justify-content: center; gap: 2px; min-height: 64px; font-size: .75rem; line-height: 1.4; border: 0; }
+  .tabs a[aria-current] { color: var(--violet); }
+  .tabs .icon { display: block; }
+  #toast { inset-block-end: 84px; }
+  .shelf, .split, .account { grid-template-columns: 1fr; }
+  .filters { position: static; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .filters .wide { grid-column: 1 / -1; }
+  .panel { position: static; }
+  .split .pic-box { height: 200px; margin-block-end: 20px; }
+}
+@media (max-width: 620px) {
+  .kinds { grid-template-columns: 1fr 1fr; }
+  .kinds a { min-height: 152px; }
+  .kinds .pic { width: 64px; height: 64px; }
+  .tiles { grid-template-columns: 1fr; gap: 0; }
+  .tile { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 0 16px; padding-block: 16px; border-block-end: 1px solid var(--line); }
+  .tile .pic-box { width: 96px; height: 96px; aspect-ratio: auto; margin: 0; }
+  .tile .pic-box .pic { width: 52px; }
+  .offer { grid-template-columns: 1fr; padding: 24px; }
+  .row { grid-template-columns: 80px minmax(0, 1fr) 48px; gap: 4px 16px; align-items: start; }
+  .row .pic-box { width: 80px; height: 80px; }
+  .row .pic-box .pic { width: 44px; }
+  .row .save { grid-column: 3; grid-row: 1; }
+  .row .side { grid-column: 2 / -1; text-align: start; }
+  .row .side .rating { justify-content: flex-start; }
+  .booking { grid-template-columns: 56px minmax(0, 1fr); gap: 8px 16px; }
+  .booking .pic-box { width: 56px; height: 56px; }
+  .booking .pic-box .pic { width: 32px; }
+  .booking .side { grid-column: 2; text-align: start; }
+  .add { grid-template-columns: minmax(0, 1fr) 136px; }
+  .add .btn { grid-column: 1 / -1; }
+}
+@media (max-width: 480px) {
+  .pairs { grid-template-columns: 1fr; }
+  .tools { gap: 4px 12px; }
+  .tools a, .tools button { font-size: .875rem; }
+  .brand { gap: 8px; font-size: 1.25rem; }
+  .finder .btn { padding-inline: 12px; }
+}
 </style>
+<meta property="og:image" content="https://siteq8.github.io/Wain/about/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="about/guide.css">
 </head>
 <body>
-<div id="app"></div>
-<script>
-
-// ═══ STATE ═══
-var S={loggedIn:false,lang:'ar',tab:'home',page:'home',detail:null,favs:{},phone:'',otp:'',otpSent:false,showBooking:false,selectedPkg:0,bookingConfirmed:false,coupon:'',couponOk:false,payMethod:'debit',selectedKid:0,subPage:null,newKidName:'',newKidAge:''};
-var T={ar:{app:'وين',tag:'وين تبي تروح؟',home:'الرئيسية',search:'البحث',favs:'المفضلة',bookings:'حجوزاتي',profile:'حسابي',nursery:'حضانات',summerClub:'نوادي صيفية',activity:'أنشطة',babysitter:'مربيات',featured:'عروض مميزة',recommended:'نرشح لك',viewAll:'عرض الكل',bookNow:'احجز الآن',call:'اتصل',from:'من',kd:'د.ك',reviews:'تقييم',age:'الأعمار',years:'سنة',facilities:'المرافق',packages:'الباقات',schedule:'المواعيد',area:'المنطقة',back:'رجوع',kids:'أطفالي',settings:'الإعدادات',lang:'English',logout:'خروج',help:'المساعدة',myBookings:'حجوزاتي',noBookings:'لا توجد حجوزات بعد',offers:'العروض',swimming:'مسبح',playground:'ملعب',ac:'مكيّف',meals:'وجبات',bus:'مواصلات',parking:'مواقف',cctv:'كاميرات',medical:'إسعافات',wifi:'واي فاي',outdoor:'خارجي',indoor:'داخلي',monthPlan:'شهري',weekPlan:'أسبوعي',dailyPlan:'يومي',description:'الوصف',sunToThu:'الأحد - الخميس',searchPlaceholder:'ابحث عن حضانة، نادي صيفي...',filter:'تصنيف',allAreas:'جميع المناطق',farwaniya:'الفروانية',hawalli:'حولي',salmiya:'السالمية',sabahSalem:'صباح السالم',jahra:'الجهراء',capital:'العاصمة',all:'الكل',selectPackage:'اختر الباقة',selectKid:'اختر الطفل',startDate:'تاريخ البدء',paymentMethod:'طريقة الدفع',debit:'بطاقة السحب الآلي',creditCard:'بطاقة ائتمان',applePay:'Apple Pay',cash:'دفع عند الوصول',couponCode:'كود خصم',apply:'تطبيق',confirmBooking:'تأكيد الحجز',bookingDone:'تم الحجز بنجاح!',bookingTrack:'سيتم التواصل معك خلال ساعة لتأكيد الحجز',total:'المجموع',discount:'خصم',addKid:'إضافة طفل',kidName:'اسم الطفل',kidAge:'العمر',goToBookings:'عرض حجوزاتي',earnedPts:'نقاط مكتسبة',paySecure:'ادفع بأمان'},
-en:{app:'Wain',tag:'Where do you wanna go?',home:'Home',search:'Search',favs:'Favorites',bookings:'Bookings',profile:'Profile',nursery:'Nurseries',summerClub:'Summer Clubs',activity:'Activities',babysitter:'Babysitters',featured:'Featured',recommended:'Recommended',viewAll:'View All',bookNow:'Book Now',call:'Call',from:'From',kd:'KD',reviews:'reviews',age:'Ages',years:'yrs',facilities:'Facilities',packages:'Packages',schedule:'Schedule',area:'Area',back:'Back',kids:'My Kids',settings:'Settings',lang:'العربية',logout:'Log Out',help:'Help',myBookings:'My Bookings',noBookings:'No bookings yet',offers:'Offers',swimming:'Swimming',playground:'Playground',ac:'A/C',meals:'Meals',bus:'Transport',parking:'Parking',cctv:'CCTV',medical:'Medical',wifi:'WiFi',outdoor:'Outdoor',indoor:'Indoor',monthPlan:'Monthly',weekPlan:'Weekly',dailyPlan:'Daily',description:'Description',sunToThu:'Sun - Thu',searchPlaceholder:'Search nurseries, summer clubs...',filter:'Filter',allAreas:'All Areas',farwaniya:'Farwaniya',hawalli:'Hawalli',salmiya:'Salmiya',sabahSalem:'Sabah Al Salem',jahra:'Jahra',capital:'Capital',all:'All',selectPackage:'Select Package',selectKid:'Select Child',startDate:'Start Date',paymentMethod:'Payment Method',debit:'Debit card',creditCard:'Credit Card',applePay:'Apple Pay',cash:'Cash on Arrival',couponCode:'Promo Code',apply:'Apply',confirmBooking:'Confirm Booking',bookingDone:'Booking Confirmed!',bookingTrack:'We\'ll contact you within 1 hour to confirm',total:'Total',discount:'Discount',addKid:'Add Child',kidName:'Child Name',kidAge:'Age',goToBookings:'View My Bookings',earnedPts:'Points Earned',paySecure:'Pay Securely'}};
-
-function t(k){return T[S.lang][k]||k}
-function isRtl(){return S.lang==='ar'}
-
-// ═══ DEMO DATA ═══
-var LISTINGS=[
-{id:'1',type:'summer_club',name_ar:'نادي الصيف المرح',name_en:'Fun Summer Club',desc_ar:'نادي صيفي متكامل للأطفال من ٤-١٢ سنة. أنشطة رياضية، فنية، علمية وترفيهية يومية مع مشرفين متخصصين.',desc_en:'Full summer club for kids 4-12. Daily sports, arts, science & fun activities with specialized supervisors.',area:'salmiya',addr_ar:'السالمية، شارع عمان، مجمع الأطفال',addr_en:'Salmiya, Oman St, Kids Complex',prices:[{name_ar:'شهري كامل',name_en:'Full Month',price:120,dur:'month'},{name_ar:'أسبوعي',name_en:'Weekly',price:40,dur:'week'},{name_ar:'يومي',name_en:'Daily',price:8,dur:'day'}],age_min:4,age_max:12,photos:['🏊','⚽','🎨'],rating:4.8,reviews:234,facilities:['swimming','playground','ac','meals','bus','cctv'],transport:true,featured:true,whatsapp:'+96599001234',phone:'+96522001234',color:'#6366f1',gradient:'linear-gradient(135deg,#6366f1,#a78bfa)'},
-{id:'2',type:'nursery',name_ar:'حضانة أطفال النور',name_en:'Al Noor Kids Nursery',desc_ar:'حضانة تعليمية متميزة تعتمد منهج مونتيسوري. بيئة آمنة ومحفزة للأطفال من عمر ٦ أشهر إلى ٤ سنوات.',desc_en:'Distinguished educational nursery using Montessori method. Safe and stimulating environment for ages 6 months to 4 years.',area:'hawalli',addr_ar:'حولي، شارع تونس، عمارة النور',addr_en:'Hawalli, Tunis St, Al Noor Building',prices:[{name_ar:'شهري',name_en:'Monthly',price:180,dur:'month'},{name_ar:'نصف يوم',name_en:'Half Day',price:100,dur:'month'}],age_min:0.5,age_max:4,photos:['👶','📚','🧩'],rating:4.9,reviews:456,facilities:['ac','meals','cctv','medical','indoor','playground'],transport:false,featured:true,whatsapp:'+96599005678',phone:'+96522005678',color:'#ec4899',gradient:'linear-gradient(135deg,#ec4899,#f472b6)'},
-{id:'3',type:'activity',name_ar:'أكاديمية السباحة الأولمبية',name_en:'Olympic Swimming Academy',desc_ar:'تعليم السباحة للأطفال والكبار. مدربين معتمدين دولياً. مسبح أولمبي مغطى ومكيف.',desc_en:'Swimming lessons for kids & adults. Internationally certified coaches. Indoor Olympic-sized heated pool.',area:'sabahSalem',addr_ar:'صباح السالم، القطعة ٣',addr_en:'Sabah Al Salem, Block 3',prices:[{name_ar:'٨ حصص',name_en:'8 Sessions',price:45,dur:'month'},{name_ar:'٤ حصص',name_en:'4 Sessions',price:25,dur:'2 weeks'},{name_ar:'حصة واحدة',name_en:'Single Session',price:8,dur:'day'}],age_min:3,age_max:16,photos:['🏊','🏅','💧'],rating:4.7,reviews:189,facilities:['swimming','ac','parking','cctv','indoor'],transport:false,featured:true,whatsapp:'+96599009876',phone:'+96522009876',color:'#0ea5e9',gradient:'linear-gradient(135deg,#0ea5e9,#38bdf8)'},
-{id:'4',type:'summer_club',name_ar:'نادي المغامرات الصيفي',name_en:'Adventure Summer Camp',desc_ar:'مخيم صيفي مليء بالمغامرات! رحلات ميدانية، تسلق، فنون قتالية، ورش عمل إبداعية.',desc_en:'Summer camp full of adventures! Field trips, climbing, martial arts, creative workshops.',area:'farwaniya',addr_ar:'الفروانية، القطعة ١، شارع حبيب مناور',addr_en:'Farwaniya, Block 1, Habib Munawer St',prices:[{name_ar:'الشهر كامل',name_en:'Full Month',price:95,dur:'month'},{name_ar:'أسبوع',name_en:'One Week',price:30,dur:'week'}],age_min:6,age_max:14,photos:['🧗','⛺','🎭'],rating:4.6,reviews:167,facilities:['outdoor','playground','meals','bus','parking'],transport:true,featured:false,whatsapp:'+96599112233',phone:'+96522112233',color:'#f59e0b',gradient:'linear-gradient(135deg,#f59e0b,#fbbf24)'},
-{id:'5',type:'nursery',name_ar:'حضانة براعم المستقبل',name_en:'Future Buds Nursery',desc_ar:'حضانة ثنائية اللغة (عربي/إنجليزي). تنمية المهارات المبكرة مع منهج تعليمي معتمد.',desc_en:'Bilingual nursery (Arabic/English). Early skills development with certified curriculum.',area:'capital',addr_ar:'شرق، برج الحمراء',addr_en:'Sharq, Al Hamra Tower',prices:[{name_ar:'شهري فل',name_en:'Full Month',price:200,dur:'month'},{name_ar:'شهري نصف يوم',name_en:'Half Day Monthly',price:130,dur:'month'}],age_min:1,age_max:4,photos:['🎒','🧒','📖'],rating:4.5,reviews:98,facilities:['ac','meals','cctv','medical','indoor','wifi'],transport:true,featured:false,whatsapp:'+96599334455',phone:'+96522334455',color:'#10b981',gradient:'linear-gradient(135deg,#10b981,#34d399)'},
-{id:'6',type:'babysitter',name_ar:'مربية أطفال — أم سارة',name_en:'Babysitter — Um Sarah',desc_ar:'مربية ذات خبرة ١٥ سنة. متخصصة في رعاية الرضع والأطفال. متاحة بالساعة أو اليوم.',desc_en:'15 years experience babysitter. Specialized in infant and child care. Available hourly or daily.',area:'hawalli',addr_ar:'حولي، الجابرية',addr_en:'Hawalli, Jabriya',prices:[{name_ar:'بالساعة',name_en:'Per Hour',price:3,dur:'hour'},{name_ar:'يوم كامل',name_en:'Full Day',price:20,dur:'day'},{name_ar:'ليلة (مبيت)',name_en:'Overnight',price:30,dur:'night'}],age_min:0,age_max:10,photos:['👩‍👧','🍼','🧸'],rating:4.9,reviews:87,facilities:['indoor','medical'],transport:false,featured:false,whatsapp:'+96599667788',phone:'+96599667788',color:'#8b5cf6',gradient:'linear-gradient(135deg,#8b5cf6,#a78bfa)'},
-{id:'7',type:'activity',name_ar:'مركز الروبوتات والبرمجة',name_en:'Robotics & Coding Center',desc_ar:'تعليم البرمجة والروبوتات للأطفال. Scratch, Python, Arduino. مسابقات محلية ودولية.',desc_en:'Coding & robotics for kids. Scratch, Python, Arduino. Local & international competitions.',area:'salmiya',addr_ar:'السالمية، مجمع المارينا',addr_en:'Salmiya, Marina Mall',prices:[{name_ar:'كورس ٨ حصص',name_en:'8 Sessions Course',price:60,dur:'month'},{name_ar:'حصة تجريبية',name_en:'Trial Session',price:5,dur:'day'}],age_min:7,age_max:16,photos:['🤖','💻','🎮'],rating:4.8,reviews:145,facilities:['ac','wifi','indoor','parking'],transport:false,featured:true,whatsapp:'+96599445566',phone:'+96522445566',color:'#6366f1',gradient:'linear-gradient(135deg,#6366f1,#818cf8)'},
-{id:'8',type:'activity',name_ar:'استوديو الفنون للأطفال',name_en:'Kids Art Studio',desc_ar:'رسم، نحت، فخار، ورش عمل فنية للأطفال. معرض سنوي لأعمال الطلاب.',desc_en:'Drawing, sculpting, pottery, art workshops for kids. Annual student exhibition.',area:'jahra',addr_ar:'الجهراء، القطعة ٦',addr_en:'Jahra, Block 6',prices:[{name_ar:'شهري (٨ حصص)',name_en:'Monthly (8 classes)',price:35,dur:'month'},{name_ar:'حصة واحدة',name_en:'Single Class',price:6,dur:'day'}],age_min:4,age_max:14,photos:['🎨','🖌️','🏺'],rating:4.4,reviews:76,facilities:['ac','indoor','parking'],transport:false,featured:false,whatsapp:'+96599778899',phone:'+96522778899',color:'#ec4899',gradient:'linear-gradient(135deg,#ec4899,#f472b6)'},
-{id:'9',type:'summer_club',name_ar:'معسكر الرياضة',name_en:'Sports Camp',desc_ar:'كرة قدم، سباحة، كراتيه. مدربين محترفين.',desc_en:'Football, swimming, karate. Pro coaches.',area:'capital',addr_ar:'العاصمة',addr_en:'Capital, Sports City',prices:[{name_ar:'شهري',name_en:'Monthly',price:85,dur:'month'}],age_min:5,age_max:15,photos:['⚽','🥋','🏃'],rating:4.7,reviews:312,facilities:['outdoor','swimming','meals','bus'],transport:true,featured:true,whatsapp:'+96599101010',phone:'+96522101010',color:'#059669',gradient:'linear-gradient(135deg,#059669,#34d399)'},
-{id:'10',type:'nursery',name_ar:'حضانة الأميرات',name_en:'Princesses Nursery',desc_ar:'حضانة بنات. منهج بريطاني. مدرسات أجنبيات.',desc_en:'Girls nursery. British curriculum.',area:'sabahSalem',addr_ar:'صباح السالم',addr_en:'Sabah Al Salem',prices:[{name_ar:'شهري',name_en:'Monthly',price:220,dur:'month'}],age_min:1,age_max:5,photos:['👸','🎀','🌸'],rating:4.8,reviews:198,facilities:['ac','meals','cctv','medical','indoor'],transport:true,featured:false,whatsapp:'+96599202020',phone:'+96522202020',color:'#f472b6',gradient:'linear-gradient(135deg,#f472b6,#f9a8d4)'},
-{id:'11',type:'activity',name_ar:'نادي الطبخ',name_en:'Cooking Club',desc_ar:'ورش طبخ للأطفال مع طهاة متخصصين.',desc_en:'Cooking workshops with specialized chefs.',area:'salmiya',addr_ar:'السالمية',addr_en:'Salmiya',prices:[{name_ar:'٤ حصص',name_en:'4 Sessions',price:30,dur:'month'}],age_min:5,age_max:14,photos:['👨‍🍳','🧁','🍕'],rating:4.6,reviews:89,facilities:['ac','indoor'],transport:false,featured:false,whatsapp:'+96599303030',phone:'+96522303030',color:'#f59e0b',gradient:'linear-gradient(135deg,#f59e0b,#fbbf24)'},
-{id:'12',type:'babysitter',name_ar:'مربية ماريا',name_en:'Nanny Maria',desc_ar:'فلبينية خبرة ١٠ سنوات. CPR certified.',desc_en:'Filipino, 10yr exp. CPR certified.',area:'farwaniya',addr_ar:'الفروانية',addr_en:'Farwaniya',prices:[{name_ar:'بالساعة',name_en:'Hourly',price:3.5,dur:'hour'},{name_ar:'يوم كامل',name_en:'Full Day',price:25,dur:'day'}],age_min:0,age_max:8,photos:['👩‍👧‍👦','🧸','🍼'],rating:4.7,reviews:63,facilities:['indoor','medical'],transport:false,featured:false,whatsapp:'+96599404040',phone:'+96599404040',color:'#a78bfa',gradient:'linear-gradient(135deg,#a78bfa,#c4b5fd)'},
-{id:'13',type:'activity',name_ar:'أكاديمية كرة القدم',name_en:'Football Academy',desc_ar:'FIFA مدربين معتمدين. بطولات محلية.',desc_en:'FIFA certified. Local tournaments.',area:'farwaniya',addr_ar:'الفروانية',addr_en:'Farwaniya, Jaber Stadium',prices:[{name_ar:'شهري',name_en:'Monthly',price:50,dur:'month'}],age_min:4,age_max:16,photos:['⚽','🏟️','🏆'],rating:4.9,reviews:567,facilities:['outdoor','parking','bus'],transport:true,featured:true,whatsapp:'+96599606060',phone:'+96522606060',color:'#16a34a',gradient:'linear-gradient(135deg,#16a34a,#4ade80)'},
-{id:'14',type:'summer_club',name_ar:'معسكر المبدعين',name_en:'Creators Camp',desc_ar:'رسم، موسيقى، مسرح.',desc_en:'Art, music, theater.',area:'hawalli',addr_ar:'حولي',addr_en:'Hawalli',prices:[{name_ar:'شهري',name_en:'Monthly',price:75,dur:'month'}],age_min:4,age_max:12,photos:['🎭','🎵','✂️'],rating:4.5,reviews:124,facilities:['ac','indoor','meals'],transport:false,featured:false,whatsapp:'+96599505050',phone:'+96522505050',color:'#8b5cf6',gradient:'linear-gradient(135deg,#8b5cf6,#a78bfa)'},
-{id:'15',type:'nursery',name_ar:'حضانة العصفورة',name_en:'Little Bird Nursery',desc_ar:'حضانة منزلية. ٨ أطفال كحد أقصى.',desc_en:'Home nursery. Max 8 kids.',area:'jahra',addr_ar:'الجهراء',addr_en:'Jahra',prices:[{name_ar:'شهري',name_en:'Monthly',price:100,dur:'month'}],age_min:0.5,age_max:3,photos:['🐥','🏡','💕'],rating:4.3,reviews:34,facilities:['ac','indoor','meals'],transport:false,featured:false,whatsapp:'+96599707070',phone:'+96599707070',color:'#eab308',gradient:'linear-gradient(135deg,#eab308,#fde047)'}
-];
-
-var USER={name_ar:'علي العنزي',name_en:'Ali AlEnezi',phone:'+965 9xxx xxxx',kids:[{name:'هيلة',age:5,gender:'girl'},{name:'عمر',age:8,gender:'boy'},{name:'سعود',age:3,gender:'boy'}]};
-
-var FACILITY_ICONS={swimming:'🏊',playground:'🎪',ac:'❄️',meals:'🍽️',bus:'🚌',parking:'🅿️',cctv:'📹',medical:'🩺',wifi:'📶',outdoor:'🌳',indoor:'🏠'};
-var TYPE_LABELS={ar:{nursery:'حضانة',summer_club:'نادي صيفي',activity:'نشاط',babysitter:'مربية'},en:{nursery:'Nursery',summer_club:'Summer Club',activity:'Activity',babysitter:'Babysitter'}};
-var TYPE_ICONS={nursery:'🏫',summer_club:'☀️',activity:'⚽',babysitter:'👩‍👧'};
-var TYPE_COLORS={nursery:'#ec4899',summer_club:'#f59e0b',activity:'#0ea5e9',babysitter:'#8b5cf6'};
-
-// ═══ RENDER HELPERS ═══
-function n(tag,a,c){var el=document.createElement(tag);if(a)Object.keys(a).forEach(function(k){if(k==='onclick')el.onclick=a[k];else if(k==='className')el.className=a[k];else if(k==='innerHTML')el.innerHTML=a[k];else if(k==='style'&&typeof a[k]==='object')Object.assign(el.style,a[k]);else el.setAttribute(k,a[k])});if(c){if(typeof c==='string')el.textContent=c;else if(Array.isArray(c))c.forEach(function(x){if(x)el.appendChild(typeof x==='string'?document.createTextNode(x):x)})}return el}
-function ln(l){return S.lang==='ar'?l.name_ar:l.name_en}
-function ld(l){return S.lang==='ar'?l.desc_ar:l.desc_en}
-function la(l){return S.lang==='ar'?l.addr_ar:l.addr_en}
-function lp(p){return S.lang==='ar'?p.name_ar:p.name_en}
-function typeLabel(tp){return TYPE_LABELS[S.lang][tp]||tp}
-function areaLabel(a){return t(a)||a}
-
-// ═══ MAIN RENDER ═══
-function render(){
-var root=document.getElementById('app');root.innerHTML='';
-document.getElementById('root').dir=isRtl()?'rtl':'ltr';
-document.getElementById('root').lang=S.lang;
-
-// LOGIN SCREEN
-if(!S.loggedIn){
-var lg=n('div',{style:{maxWidth:'430px',margin:'0 auto',minHeight:'100vh',background:'linear-gradient(165deg,#4338ca 0%,#6366f1 40%,#818cf8 70%,#a78bfa 100%)',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',padding:'30px 24px',position:'relative',overflow:'hidden'}});
-lg.appendChild(n('div',{style:{position:'absolute',top:'-80px',right:'-80px',width:'280px',height:'280px',borderRadius:'50%',background:'rgba(255,255,255,.04)',pointerEvents:'none'}}));
-lg.appendChild(n('div',{style:{position:'absolute',bottom:'-60px',left:'-60px',width:'220px',height:'220px',borderRadius:'50%',background:'rgba(255,255,255,.03)',pointerEvents:'none'}}));
-lg.appendChild(n('button',{style:{position:'absolute',top:'16px',right:'16px',background:'rgba(255,255,255,.12)',border:'none',borderRadius:'10px',padding:'6px 14px',color:'rgba(255,255,255,.7)',fontSize:'.72rem',cursor:'pointer',fontFamily:'inherit',fontWeight:'600',zIndex:'5'},onclick:function(){S.lang=S.lang==='ar'?'en':'ar';render()}},S.lang==='ar'?'English':'\u0627\u0644\u0639\u0631\u0628\u064A\u0629'));
-lg.appendChild(n('div',{style:{position:'relative',marginBottom:'12px'},innerHTML:'<svg viewBox="0 0 120 120" width="100" height="100"><defs><linearGradient id="wg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#a78bfa"/><stop offset="100%" stop-color="#6366f1"/></linearGradient></defs><circle cx="60" cy="60" r="56" fill="url(#wg)" style="filter:drop-shadow(0 6px 20px rgba(99,102,241,.4))"/><circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1"/><text x="60" y="46" text-anchor="middle" font-size="28" fill="#fff">📍</text><text x="60" y="72" text-anchor="middle" font-size="18" font-weight="900" fill="#fff" font-family="Tajawal,sans-serif">\u0648\u064A\u0646</text><text x="60" y="92" text-anchor="middle" font-size="12" fill="rgba(255,255,255,.6)" font-weight="600">WAIN</text></svg>'}));
-lg.appendChild(n('div',{style:{fontSize:'2.2rem',fontWeight:'900',color:'#fff',letterSpacing:'-1px',fontFamily:"'Inter',sans-serif"}},'Wain'));
-lg.appendChild(n('div',{style:{fontSize:'1.4rem',fontWeight:'800',color:'rgba(255,255,255,.6)',marginBottom:'4px'}},'وين'));
-lg.appendChild(n('div',{style:{fontSize:'.78rem',color:'rgba(255,255,255,.45)',marginBottom:'24px',textAlign:'center'}},isRtl()?'اكتشف أفضل الأنشطة والحضانات والمعسكرات الصيفية في الكويت 🇰🇼':'Discover kids activities, nurseries & summer camps in Kuwait 🇰🇼'));
-var card=n('div',{style:{width:'100%',background:'rgba(255,255,255,.1)',backdropFilter:'blur(20px)',WebkitBackdropFilter:'blur(20px)',borderRadius:'24px',padding:'28px 22px',border:'1px solid rgba(255,255,255,.15)',boxShadow:'0 20px 60px rgba(0,0,0,.15)'}});
-card.appendChild(n('div',{style:{fontSize:'1.1rem',fontWeight:'800',color:'#fff',marginBottom:'18px',textAlign:'center'}},isRtl()? 'تسجيل الدخول':'Sign In'));
-var f1=n('div',{style:{marginBottom:'14px'}});
-f1.appendChild(n('label',{style:{fontSize:'.7rem',color:'rgba(255,255,255,.55)',display:'block',marginBottom:'5px',fontWeight:'600'}},isRtl()?'رقم الهاتف':'Phone Number'));
-var pi=n('input',{type:'tel',dir:'ltr',placeholder:'+965 xxxx xxxx',style:{width:'100%',padding:'13px 16px',borderRadius:'12px',border:'1.5px solid rgba(255,255,255,.15)',background:'rgba(255,255,255,.08)',color:'#fff',fontSize:'.88rem',outline:'none',fontFamily:"'Inter',monospace"}});
-pi.value=S.phone;pi.oninput=function(){S.phone=this.value};f1.appendChild(pi);card.appendChild(f1);
-if(!S.otpSent){
-card.appendChild(n('button',{style:{width:'100%',padding:'14px',borderRadius:'14px',border:'none',background:'#fff',color:'#4f46e5',fontSize:'1rem',fontWeight:'800',cursor:'pointer',fontFamily:'inherit',marginTop:'6px'},onclick:function(){if(S.phone.length>3){S.otpSent=true;render()}}},isRtl()?'إرسال رمز التحقق':'Send OTP Code'));
-}else{
-var f2=n('div',{style:{marginBottom:'14px'}});
-f2.appendChild(n('label',{style:{fontSize:'.7rem',color:'rgba(255,255,255,.55)',display:'block',marginBottom:'5px',fontWeight:'600'}},isRtl()?'رمز التحقق':'OTP Code'));
-var oi=n('input',{type:'tel',dir:'ltr',placeholder:'1234',maxLength:'4',style:{width:'100%',padding:'13px 16px',borderRadius:'12px',border:'1.5px solid rgba(255,255,255,.15)',background:'rgba(255,255,255,.08)',color:'#fff',fontSize:'1.4rem',outline:'none',fontFamily:'monospace',textAlign:'center',letterSpacing:'12px'}});
-oi.value=S.otp;oi.oninput=function(){S.otp=this.value;if(this.value.length===4){S.loggedIn=true;render()}};f2.appendChild(oi);card.appendChild(f2);
-card.appendChild(n('div',{style:{textAlign:'center',fontSize:'.72rem',color:'rgba(255,255,255,.4)',marginBottom:'10px'}},isRtl()?'أدخل أي ٤ أرقام للدخول':'Enter any 4 digits to sign in'));
-card.appendChild(n('button',{style:{width:'100%',padding:'14px',borderRadius:'14px',border:'none',background:'#fff',color:'#4f46e5',fontSize:'1rem',fontWeight:'800',cursor:'pointer',fontFamily:'inherit'},onclick:function(){if(S.otp.length>=4){S.loggedIn=true;render()}}},isRtl()?'تأكيد الدخول':'Verify & Sign In'));
-}
-card.appendChild(n('div',{style:{display:'flex',alignItems:'center',gap:'10px',margin:'18px 0',color:'rgba(255,255,255,.25)',fontSize:'.65rem'},innerHTML:'<div style="flex:1;height:1px;background:rgba(255,255,255,.1)"></div>'+(isRtl()?'أو':'or')+'<div style="flex:1;height:1px;background:rgba(255,255,255,.1)"></div>'}));
-card.appendChild(n('button',{style:{width:'100%',padding:'12px',borderRadius:'12px',border:'1px solid rgba(255,255,255,.15)',background:'rgba(255,255,255,.05)',color:'#fff',fontSize:'.85rem',cursor:'pointer',fontFamily:'inherit',fontWeight:'600'},onclick:function(){S.loggedIn=true;render()}},isRtl()?'🚀 دخول تجريبي سريع':'🚀 Quick Demo Login'));
-lg.appendChild(card);
-lg.appendChild(n('div',{style:{marginTop:'16px',textAlign:'center',width:'100%'}},n('div',{style:{background:'rgba(255,255,255,.06)',borderRadius:'12px',padding:'10px',border:'1px dashed rgba(255,255,255,.12)',fontSize:'.7rem',color:'rgba(255,255,255,.45)'}},isRtl()?'📱 أدخل أي رقم ← إرسال ← أي ٤ أرقام':'📱 Enter any phone → Send OTP → Any 4 digits')));
-
-// Admin Portal link on login
-lg.appendChild(n('div',{style:{marginTop:'12px',textAlign:'center'}}));
-lg.appendChild(n('button',{style:{padding:'8px 20px',borderRadius:'10px',background:'rgba(255,255,255,.08)',border:'1px solid rgba(255,255,255,.1)',color:'rgba(255,255,255,.5)',fontSize:'.7rem',cursor:'pointer',fontFamily:'inherit',fontWeight:'600'},onclick:function(){window.open('admin.html','_blank')}},isRtl()?'🖥️ دخول لوحة الإدارة':'🖥️ Admin Portal'));
-
-lg.appendChild(n('div',{style:{marginTop:'14px',fontSize:'.55rem',color:'rgba(255,255,255,.2)',textAlign:'center'}},'Wain v1.0 — @SiteQ8 · Ali AlEnezi'));
-root.appendChild(lg);return}
-
-
-// ═══ BOOKING FLOW ═══
-if(S.showBooking&&S.detail){
-var l=S.detail;
-if(S.bookingConfirmed){
-// ═══ BOOKING SUCCESS ═══
-var succ=n('div',{style:{position:'fixed',inset:'0',background:'#fff',zIndex:'300',maxWidth:'var(--max)',margin:'0 auto',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',padding:'40px',textAlign:'center',background:'linear-gradient(135deg,#f0fdf4,#eff6ff)'}});
-succ.appendChild(n('div',{style:{fontSize:'5rem',marginBottom:'16px'}},'✅'));
-succ.appendChild(n('div',{style:{fontSize:'1.5rem',fontWeight:'900',color:'#059669',marginBottom:'6px'}},t('bookingDone')));
-succ.appendChild(n('div',{style:{fontSize:'.85rem',color:'#64748b',marginBottom:'24px'}},t('bookingTrack')));
-var scard=n('div',{style:{background:'#fff',borderRadius:'16px',padding:'20px',width:'100%',boxShadow:'0 2px 12px rgba(0,0,0,.06)',textAlign:isRtl()?'right':'left'}});
-scard.innerHTML='<div style="display:flex;justify-content:space-between;margin-bottom:10px"><span style="color:#9ca3af;font-size:.82rem">'+(isRtl()?'رقم الحجز':'Booking ID')+'</span><span style="font-weight:700;font-family:monospace">#WB-'+Math.floor(Math.random()*9000+1000)+'</span></div>';
-scard.innerHTML+='<div style="display:flex;justify-content:space-between;margin-bottom:10px"><span style="color:#9ca3af;font-size:.82rem">'+(isRtl()?'المكان':'Listing')+'</span><span style="font-weight:700">'+l[isRtl()?'name_ar':'name_en']+'</span></div>';
-var pkg=l.prices[S.selectedPkg];
-var disc=S.couponOk?pkg.price*0.2:0;
-scard.innerHTML+='<div style="display:flex;justify-content:space-between;margin-bottom:10px"><span style="color:#9ca3af;font-size:.82rem">'+t('total')+'</span><span style="font-weight:800;color:#059669">'+(pkg.price-disc).toFixed(0)+' '+t('kd')+'</span></div>';
-scard.innerHTML+='<div style="display:flex;justify-content:space-between"><span style="color:#9ca3af;font-size:.82rem">'+t('earnedPts')+'</span><span style="font-weight:700;color:#f59e0b">+'+Math.floor(pkg.price*5)+' ⭐</span></div>';
-succ.appendChild(scard);
-succ.appendChild(n('button',{style:{marginTop:'20px',padding:'14px 40px',borderRadius:'14px',background:'#059669',color:'#fff',border:'none',fontSize:'1rem',fontWeight:'800',cursor:'pointer',fontFamily:'inherit'},onclick:function(){S.showBooking=false;S.bookingConfirmed=false;S.tab='bookings';S.page='home';S.detail=null;render()}},t('goToBookings')));
-succ.appendChild(n('button',{style:{marginTop:'10px',padding:'10px 30px',borderRadius:'12px',background:'transparent',color:'#64748b',border:'none',fontSize:'.82rem',cursor:'pointer',fontFamily:'inherit'},onclick:function(){S.showBooking=false;S.bookingConfirmed=false;render()}},t('back')));
-root.appendChild(succ);return;
-}
-
-// ═══ BOOKING FORM ═══
-var sheet=n('div',{style:{position:'fixed',inset:'0',background:'#fff',zIndex:'300',maxWidth:'var(--max)',margin:'0 auto',overflowY:'auto'}});
-// Header
-var hdr=n('div',{style:{display:'flex',alignItems:'center',gap:'10px',padding:'16px',position:'sticky',top:'0',background:'#fff',zIndex:'5',borderBottom:'1px solid var(--border)'}});
-hdr.appendChild(n('button',{style:{background:'none',border:'none',fontSize:'1.2rem',cursor:'pointer'},onclick:function(){S.showBooking=false;render()}},'←'));
-hdr.appendChild(n('div',{style:{fontSize:'1.1rem',fontWeight:'800',flex:'1'}},t('bookNow')));
-sheet.appendChild(hdr);
-
-var body=n('div',{style:{padding:'16px 16px 100px'}});
-
-// Listing info
-var linfo=n('div',{style:{background:'linear-gradient(135deg,'+l.color+','+l.color+'cc)',borderRadius:'16px',padding:'16px',color:'#fff',marginBottom:'16px'}});
-linfo.appendChild(n('div',{style:{fontSize:'1.5rem',marginBottom:'4px'}},l.photos[0]));
-linfo.appendChild(n('div',{style:{fontSize:'1rem',fontWeight:'800'}},l[isRtl()?'name_ar':'name_en']));
-linfo.appendChild(n('div',{style:{fontSize:'.72rem',opacity:'.8',marginTop:'4px'}},'⭐ '+l.rating+' · '+l[isRtl()?'addr_ar':'addr_en']));
-body.appendChild(linfo);
-
-// Select package
-body.appendChild(n('div',{style:{fontSize:'.82rem',fontWeight:'700',marginBottom:'8px',color:'var(--t2)'}},t('selectPackage')));
-l.prices.forEach(function(p,i){
-var po=n('div',{style:{background:'#fff',borderRadius:'12px',padding:'14px',marginBottom:'6px',border:'2px solid '+(S.selectedPkg===i?'var(--primary)':'var(--border)'),cursor:'pointer',display:'flex',justifyContent:'space-between',alignItems:'center'},onclick:function(){S.selectedPkg=i;render()}});
-po.appendChild(n('div',{style:{fontWeight:'600',fontSize:'.88rem'}},p[isRtl()?'name_ar':'name_en']));
-po.appendChild(n('div',{style:{fontWeight:'800',fontSize:'1rem',color:'var(--primary)'}},p.price+' '+t('kd')));
-body.appendChild(po);
-});
-
-// Select kid
-body.appendChild(n('div',{style:{fontSize:'.82rem',fontWeight:'700',margin:'14px 0 8px',color:'var(--t2)'}},t('selectKid')));
-USER.kids.forEach(function(k,i){
-var ko=n('div',{style:{background:'#fff',borderRadius:'12px',padding:'12px',marginBottom:'6px',border:'2px solid '+(S.selectedKid===i?'var(--primary)':'var(--border)'),cursor:'pointer',display:'flex',alignItems:'center',gap:'10px'},onclick:function(){S.selectedKid=i;render()}});
-ko.appendChild(n('span',{style:{fontSize:'1.3rem'}},k.gender==='girl'?'👧':'👦'));
-ko.appendChild(n('span',{style:{fontWeight:'600',fontSize:'.85rem'}},k.name+' ('+k.age+')'));
-body.appendChild(ko);
-});
-
-// Start date
-body.appendChild(n('div',{style:{fontSize:'.82rem',fontWeight:'700',margin:'14px 0 8px',color:'var(--t2)'}},t('startDate')));
-var dateInp=n('input',{type:'date',style:{width:'100%',padding:'12px 14px',borderRadius:'12px',border:'1.5px solid var(--border)',fontSize:'.88rem',fontFamily:'inherit',background:'#fff'}});
-dateInp.value='2025-06-01';
-body.appendChild(dateInp);
-
-// Coupon
-body.appendChild(n('div',{style:{fontSize:'.82rem',fontWeight:'700',margin:'14px 0 8px',color:'var(--t2)'}},t('couponCode')));
-var couponRow=n('div',{style:{display:'flex',gap:'8px'}});
-var ci=n('input',{type:'text',placeholder:'SUMMER25',style:{flex:'1',padding:'12px 14px',borderRadius:'12px',border:'1.5px solid var(--border)',fontSize:'.88rem',fontFamily:'inherit',direction:'ltr'}});
-ci.value=S.coupon;ci.oninput=function(){S.coupon=this.value};
-couponRow.appendChild(ci);
-couponRow.appendChild(n('button',{style:{padding:'12px 18px',borderRadius:'12px',background:'var(--primary)',color:'#fff',border:'none',fontSize:'.82rem',fontWeight:'700',cursor:'pointer',fontFamily:'inherit'},onclick:function(){if(S.coupon.toUpperCase()==='SUMMER25'||S.coupon.toUpperCase()==='WAIN10'){S.couponOk=true;render()}}},t('apply')));
-body.appendChild(couponRow);
-if(S.couponOk)body.appendChild(n('div',{style:{color:'#059669',fontSize:'.72rem',marginTop:'4px'}},'✓ '+(isRtl()?'تم تطبيق الخصم ٢٠٪':'20% discount applied!')));
-
-// Payment method
-body.appendChild(n('div',{style:{fontSize:'.82rem',fontWeight:'700',margin:'14px 0 8px',color:'var(--t2)'}},t('paymentMethod')));
-[['debit','🏧',t('debit')],['card','💳',t('creditCard')],['apple','',t('applePay')],['cash','💵',t('cash')]].forEach(function(m){
-var mo=n('div',{style:{display:'flex',alignItems:'center',gap:'10px',padding:'12px',borderRadius:'12px',marginBottom:'6px',cursor:'pointer',border:'2px solid '+(S.payMethod===m[0]?'var(--primary)':'var(--border)'),background:S.payMethod===m[0]?'#f0ecff':'#fff'},onclick:function(){S.payMethod=m[0];render()}});
-mo.appendChild(n('span',{style:{fontSize:'1.2rem'}},m[1]));
-mo.appendChild(n('span',{style:{fontSize:'.85rem',fontWeight:'600',flex:'1'}},m[2]));
-var radio=n('div',{style:{width:'18px',height:'18px',borderRadius:'50%',border:'2px solid '+(S.payMethod===m[0]?'var(--primary)':'#cbd5e1'),display:'flex',alignItems:'center',justifyContent:'center'}});
-if(S.payMethod===m[0])radio.appendChild(n('div',{style:{width:'10px',height:'10px',borderRadius:'50%',background:'var(--primary)'}}));
-mo.appendChild(radio);
-body.appendChild(mo);
-});
-
-sheet.appendChild(body);
-
-// Total + CTA
-var pkg=l.prices[S.selectedPkg];
-var disc=S.couponOk?pkg.price*0.2:0;
-var total=pkg.price-disc;
-
-var cta=n('div',{style:{position:'fixed',bottom:'0',left:'50%',transform:'translateX(-50%)',width:'100%',maxWidth:'var(--max)',padding:'12px 16px',background:'#fff',borderTop:'1px solid var(--border)'}});
-if(disc>0)cta.appendChild(n('div',{style:{display:'flex',justifyContent:'space-between',fontSize:'.78rem',color:'#059669',marginBottom:'4px'}},n('span',{},t('discount')),n('span',{},'-'+disc.toFixed(0)+' '+t('kd'))));
-var totalRow=n('div',{style:{display:'flex',justifyContent:'space-between',fontSize:'.95rem',fontWeight:'800',marginBottom:'10px'}});
-totalRow.appendChild(n('span',{},t('total')));
-totalRow.appendChild(n('span',{style:{color:'var(--primary)'}},total.toFixed(0)+' '+t('kd')));
-cta.appendChild(totalRow);
-cta.appendChild(n('button',{style:{width:'100%',padding:'15px',borderRadius:'14px',border:'none',background:'linear-gradient(135deg,#059669,#10b981)',color:'#fff',fontSize:'1rem',fontWeight:'800',cursor:'pointer',fontFamily:'inherit',boxShadow:'0 4px 16px rgba(5,150,105,.3)'},onclick:function(){S.bookingConfirmed=true;render()}},t('confirmBooking')+' — '+total.toFixed(0)+' '+t('kd')));
-sheet.appendChild(cta);
-
-root.appendChild(sheet);return;
-}
-
-// ═══ SUB-PAGES ═══
-if(S.subPage){
-var sp=n('div',{style:{position:'fixed',inset:'0',background:'var(--bg)',zIndex:'200',maxWidth:'var(--max)',margin:'0 auto',overflowY:'auto'}});
-var spHdr=n('div',{style:{display:'flex',alignItems:'center',gap:'10px',padding:'16px',position:'sticky',top:'0',background:'var(--bg)',zIndex:'5',borderBottom:'1px solid var(--border)'}});
-spHdr.appendChild(n('button',{style:{background:'none',border:'none',fontSize:'1.2rem',cursor:'pointer'},onclick:function(){S.subPage=null;render()}},'←'));
-
-if(S.subPage==='kids'){
-spHdr.appendChild(n('div',{style:{fontSize:'1.1rem',fontWeight:'800'}},t('kids')));sp.appendChild(spHdr);
-var kBody=n('div',{style:{padding:'16px'}});
-USER.kids.forEach(function(k,i){
-var kc=n('div',{style:{background:'#fff',borderRadius:'16px',padding:'16px',marginBottom:'10px',boxShadow:'0 2px 8px rgba(0,0,0,.04)',display:'flex',alignItems:'center',gap:'12px',border:'1px solid var(--border)'}});
-kc.appendChild(n('div',{style:{width:'48px',height:'48px',borderRadius:'50%',background:k.gender==='girl'?'#fce4ec':'#e3f2fd',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'1.5rem'}},k.gender==='girl'?'👧':'👦'));
-var ki=n('div',{style:{flex:'1'}});
-ki.appendChild(n('div',{style:{fontSize:'.95rem',fontWeight:'700'}},k.name));
-ki.appendChild(n('div',{style:{fontSize:'.72rem',color:'var(--t2)',marginTop:'2px'}},(isRtl()?'العمر: ':'Age: ')+k.age+(isRtl()?' سنة':' years')));
-if(k.notes)ki.appendChild(n('div',{style:{fontSize:'.65rem',color:'var(--t3)',marginTop:'2px'}},'📝 '+k.notes));
-kc.appendChild(ki);
-kBody.appendChild(kc)});
-
-// Add kid form
-var addCard=n('div',{style:{background:'#fff',borderRadius:'16px',padding:'16px',marginTop:'16px',boxShadow:'0 2px 8px rgba(0,0,0,.04)',border:'2px dashed var(--border)'}});
-addCard.appendChild(n('div',{style:{fontSize:'.85rem',fontWeight:'700',marginBottom:'12px',color:'var(--primary)',textAlign:'center'}},'+ '+(isRtl()?'إضافة طفل جديد':'Add New Child')));
-var nameInp=n('input',{type:'text',placeholder:isRtl()?'اسم الطفل':'Child name',style:{width:'100%',padding:'11px 14px',borderRadius:'10px',border:'1.5px solid var(--border)',fontSize:'.85rem',fontFamily:'inherit',marginBottom:'8px'}});
-nameInp.value=S.newKidName;nameInp.oninput=function(){S.newKidName=this.value};
-addCard.appendChild(nameInp);
-var ageInp=n('input',{type:'number',placeholder:isRtl()?'العمر':'Age',min:'0',max:'18',style:{width:'100%',padding:'11px 14px',borderRadius:'10px',border:'1.5px solid var(--border)',fontSize:'.85rem',fontFamily:'inherit',marginBottom:'10px'}});
-ageInp.value=S.newKidAge;ageInp.oninput=function(){S.newKidAge=this.value};
-addCard.appendChild(ageInp);
-addCard.appendChild(n('button',{style:{width:'100%',padding:'12px',borderRadius:'12px',background:'var(--primary)',color:'#fff',border:'none',fontSize:'.88rem',fontWeight:'700',cursor:'pointer',fontFamily:'inherit'},onclick:function(){if(S.newKidName&&S.newKidAge){USER.kids.push({name:S.newKidName,age:parseInt(S.newKidAge),gender:'boy'});S.newKidName='';S.newKidAge='';render()}}},isRtl()?'إضافة':'Add'));
-kBody.appendChild(addCard);
-sp.appendChild(kBody);
-
-}else if(S.subPage==='offers'){
-spHdr.appendChild(n('div',{style:{fontSize:'1.1rem',fontWeight:'800'}},t('offers')));sp.appendChild(spHdr);
-var oBody=n('div',{style:{padding:'16px'}});
-var coupons=[{code:'SUMMER25',disc:'25%',desc_ar:'خصم على جميع النوادي الصيفية',desc_en:'Discount on all summer clubs',valid:'Aug 31, 2025',color:'#6366f1'},{code:'WAIN10',disc:'10%',desc_ar:'خصم ترحيبي لجميع المستخدمين',desc_en:'Welcome discount for all users',valid:'Dec 31, 2025',color:'#059669'},{code:'FIRST50',disc:'50%',desc_ar:'خصم على أول حجز فقط',desc_en:'First booking discount',valid:'Jun 30, 2025',color:'#ec4899'},{code:'NEWUSER',disc:'20%',desc_ar:'للمستخدمين الجدد',desc_en:'For new users only',valid:'Dec 31, 2025',color:'#f59e0b'}];
-coupons.forEach(function(c){
-var cc=n('div',{style:{background:'linear-gradient(135deg,'+c.color+','+c.color+'cc)',borderRadius:'16px',padding:'18px',marginBottom:'10px',color:'#fff',position:'relative',overflow:'hidden'}});
-cc.appendChild(n('div',{style:{position:'absolute',top:'-20px',right:'-20px',width:'80px',height:'80px',borderRadius:'50%',background:'rgba(255,255,255,.08)'}}));
-cc.appendChild(n('div',{style:{fontSize:'1.5rem',fontWeight:'900',fontFamily:'monospace',letterSpacing:'2px'}},c.code));
-cc.appendChild(n('div',{style:{fontSize:'2rem',fontWeight:'900',marginTop:'4px'}},c.disc+' '+(isRtl()?'خصم':'OFF')));
-cc.appendChild(n('div',{style:{fontSize:'.72rem',opacity:'.8',marginTop:'4px'}},c[isRtl()?'desc_ar':'desc_en']));
-cc.appendChild(n('div',{style:{fontSize:'.6rem',opacity:'.5',marginTop:'6px'}},(isRtl()?'صالح حتى: ':'Valid until: ')+c.valid));
-oBody.appendChild(cc)});
-sp.appendChild(oBody);
-
-}else if(S.subPage==='notifs'){
-spHdr.appendChild(n('div',{style:{fontSize:'1.1rem',fontWeight:'800'}},isRtl()?'الإشعارات':'Notifications'));sp.appendChild(spHdr);
-var nBody=n('div',{style:{padding:'16px'}});
-var notifs=[{icon:'📦',title_ar:'تم تأكيد حجزك في نادي الصيف المرح',title_en:'Your booking at Fun Summer Club is confirmed',time:'5m',read:false},{icon:'🏷️',title_ar:'عرض خاص — خصم ٢٥٪ على النوادي الصيفية',title_en:'Special offer — 25% off summer clubs',time:'1h',read:false},{icon:'⭐',title_ar:'قيّم تجربتك في أكاديمية السباحة',title_en:'Rate your experience at Swimming Academy',time:'2h',read:true},{icon:'🔔',title_ar:'تذكير: نادي كرة القدم يبدأ غداً',title_en:'Reminder: Football Academy starts tomorrow',time:'1d',read:true},{icon:'📍',title_ar:'حضانة جديدة بالقرب منك — حضانة الأميرات',title_en:'New nursery nearby — Princesses Nursery',time:'2d',read:true}];
-notifs.forEach(function(nt){
-var nc=n('div',{style:{background:nt.read?'#fff':'#f8f6ff',borderRadius:'14px',padding:'14px',marginBottom:'8px',boxShadow:'0 1px 4px rgba(0,0,0,.03)',display:'flex',gap:'10px',border:'1px solid '+(nt.read?'var(--border)':'#c7d2fe'),opacity:nt.read?'.7':'1'}});
-nc.appendChild(n('div',{style:{fontSize:'1.3rem',flexShrink:'0'}},nt.icon));
-var ni=n('div',{style:{flex:'1'}});
-ni.appendChild(n('div',{style:{fontSize:'.82rem',fontWeight:nt.read?'500':'700',lineHeight:'1.5'}},nt[isRtl()?'title_ar':'title_en']));
-ni.appendChild(n('div',{style:{fontSize:'.6rem',color:'var(--t3)',marginTop:'4px'}},nt.time));
-nc.appendChild(ni);
-if(!nt.read)nc.appendChild(n('div',{style:{width:'8px',height:'8px',borderRadius:'50%',background:'var(--primary)',flexShrink:'0',marginTop:'6px'}}));
-nBody.appendChild(nc)});
-sp.appendChild(nBody);
-
-}else if(S.subPage==='settings'){
-spHdr.appendChild(n('div',{style:{fontSize:'1.1rem',fontWeight:'800'}},t('settings')));sp.appendChild(spHdr);
-var sBody=n('div',{style:{padding:'16px'}});
-
-// Language
-var lCard=n('div',{style:{background:'#fff',borderRadius:'14px',padding:'16px',marginBottom:'10px',border:'1px solid var(--border)'}});
-lCard.appendChild(n('div',{style:{fontSize:'.82rem',fontWeight:'700',marginBottom:'10px'}},isRtl()?'اللغة':'Language'));
-['ar','en'].forEach(function(lng){
-var lo=n('div',{style:{display:'flex',alignItems:'center',justifyContent:'space-between',padding:'10px 0',borderBottom:'1px solid var(--border)',cursor:'pointer'},onclick:function(){S.lang=lng;render()}});
-lo.appendChild(n('span',{style:{fontSize:'.85rem'}},lng==='ar'?'🇰🇼 العربية':'🇬🇧 English'));
-if(S.lang===lng)lo.appendChild(n('span',{style:{color:'var(--primary)',fontWeight:'700'}},'✓'));
-lCard.appendChild(lo)});
-sBody.appendChild(lCard);
-
-// Notifications toggle
-var nCard=n('div',{style:{background:'#fff',borderRadius:'14px',padding:'16px',marginBottom:'10px',border:'1px solid var(--border)'}});
-nCard.appendChild(n('div',{style:{fontSize:'.82rem',fontWeight:'700',marginBottom:'10px'}},isRtl()?'الإشعارات':'Notifications'));
-[isRtl()?'إشعارات الحجوزات':'Booking notifications',isRtl()?'العروض والتخفيضات':'Offers & promotions',isRtl()?'تذكيرات المواعيد':'Schedule reminders'].forEach(function(label){
-var row=n('div',{style:{display:'flex',alignItems:'center',justifyContent:'space-between',padding:'10px 0',borderBottom:'1px solid #f8fafc'}});
-row.appendChild(n('span',{style:{fontSize:'.82rem'}},label));
-var tog=n('div',{style:{width:'40px',height:'22px',borderRadius:'11px',background:'var(--primary)',position:'relative',cursor:'pointer'}});
-tog.appendChild(n('div',{style:{width:'18px',height:'18px',borderRadius:'50%',background:'#fff',position:'absolute',top:'2px',right:'2px',boxShadow:'0 1px 3px rgba(0,0,0,.1)'}}));
-row.appendChild(tog);
-nCard.appendChild(row)});
-sBody.appendChild(nCard);
-
-// About
-var aCard=n('div',{style:{background:'#fff',borderRadius:'14px',padding:'16px',border:'1px solid var(--border)'}});
-aCard.appendChild(n('div',{style:{fontSize:'.82rem',fontWeight:'700',marginBottom:'10px'}},isRtl()?'عن التطبيق':'About'));
-aCard.appendChild(n('div',{style:{fontSize:'.78rem',color:'var(--t2)',lineHeight:'1.8'}},isRtl()?'وين — تطبيق يساعد الآباء والأمهات في الكويت على اكتشاف ومقارنة وحجز أفضل الأنشطة والحضانات والنوادي الصيفية ومربيات الأطفال.':'Wain helps parents in Kuwait discover, compare and book the best kids activities, nurseries, summer clubs and babysitters.'));
-aCard.appendChild(n('div',{style:{fontSize:'.65rem',color:'var(--t3)',marginTop:'10px'}},'Version 1.0 · Ali AlEnezi · @SiteQ8'));
-sBody.appendChild(aCard);
-sp.appendChild(sBody);
-
-}else if(S.subPage==='help'){
-spHdr.appendChild(n('div',{style:{fontSize:'1.1rem',fontWeight:'800'}},t('help')));sp.appendChild(spHdr);
-var hBody=n('div',{style:{padding:'16px'}});
-var faqs=[{q_ar:'كيف أحجز نشاط لطفلي؟',q_en:'How do I book an activity?',a_ar:'اختر النشاط ← اضغط احجز الآن ← اختر الباقة والطفل ← أكّد الحجز',a_en:'Choose activity → Book Now → Select package & child → Confirm'},{q_ar:'ما هي طرق الدفع المتاحة؟',q_en:'What payment methods are available?',a_ar:'بطاقة السحب الآلي، بطاقة ائتمان، Apple Pay، أو الدفع عند الوصول',a_en:'Debit card, Credit Card, Apple Pay, or Cash on Arrival'},{q_ar:'كيف أستخدم كود الخصم؟',q_en:'How to use a promo code?',a_ar:'أدخل الكود في صفحة الحجز واضغط تطبيق. جرّب: SUMMER25',a_en:'Enter code in booking page and tap Apply. Try: SUMMER25'},{q_ar:'هل يمكنني إلغاء الحجز؟',q_en:'Can I cancel a booking?',a_ar:'نعم، تواصل معنا عبر واتساب لإلغاء الحجز واسترداد المبلغ',a_en:'Yes, contact us via WhatsApp to cancel and get a refund'},{q_ar:'كيف أتواصل مع الدعم؟',q_en:'How to contact support?',a_ar:'واتساب: 96599999999+ أو البريد: support@wain.app',a_en:'WhatsApp: +96599999999 or Email: support@wain.app'}];
-faqs.forEach(function(f){
-var fc=n('div',{style:{background:'#fff',borderRadius:'14px',padding:'16px',marginBottom:'8px',border:'1px solid var(--border)'}});
-fc.appendChild(n('div',{style:{fontSize:'.88rem',fontWeight:'700',color:'var(--primary)',marginBottom:'6px'}},f[isRtl()?'q_ar':'q_en']));
-fc.appendChild(n('div',{style:{fontSize:'.78rem',color:'var(--t2)',lineHeight:'1.7'}},f[isRtl()?'a_ar':'a_en']));
-hBody.appendChild(fc)});
-
-// Contact
-var contact=n('div',{style:{background:'linear-gradient(135deg,var(--primary),#818cf8)',borderRadius:'16px',padding:'20px',color:'#fff',marginTop:'12px',textAlign:'center'}});
-contact.appendChild(n('div',{style:{fontSize:'1.5rem',marginBottom:'6px'}},'💬'));
-contact.appendChild(n('div',{style:{fontSize:'.95rem',fontWeight:'800'}},isRtl()?'تحتاج مساعدة؟':'Need Help?'));
-contact.appendChild(n('div',{style:{fontSize:'.75rem',opacity:'.8',marginTop:'4px'}},isRtl()?'تواصل معنا عبر واتساب':'Contact us on WhatsApp'));
-contact.appendChild(n('button',{style:{marginTop:'10px',padding:'10px 24px',borderRadius:'12px',background:'#fff',color:'var(--primary)',border:'none',fontSize:'.85rem',fontWeight:'700',cursor:'pointer',fontFamily:'inherit'},onclick:function(){window.open('https://wa.me/96599999999','_blank')}},isRtl()?'واتساب':'WhatsApp'));
-hBody.appendChild(contact);
-sp.appendChild(hBody);
-}
-
-root.appendChild(sp);return;
-}
-
-
-
-if(S.page==='detail'&&S.detail){root.appendChild(renderDetail());return}
-
-var pages={home:renderHome,search:renderSearch,favs:renderFavs,bookings:renderBookings,profile:renderProfile};
-root.appendChild((pages[S.tab]||renderHome)());
-renderNav(root);
-}
-
-// ═══ HOME ═══
-function renderHome(){
-var pg=n('div',{className:'pg on'});
-
-// Hero
-var hero=n('div',{className:'hero'});
-var top=n('div',{className:'hero-top'});
-var left=n('div');left.appendChild(n('div',{className:'hero-hello'},(new Date().getHours()<12?(S.lang==='ar'?'صباح الخير':'Good morning'):(S.lang==='ar'?'مساء الخير':'Good evening'))+' 👋'));
-left.appendChild(n('div',{className:'hero-name'},USER[S.lang==='ar'?'name_ar':'name_en']));
-var right=n('div',{className:'hero-actions'});
-var langBtn=n('button',{className:'hero-btn',onclick:function(){S.lang=S.lang==='ar'?'en':'ar';render()}});langBtn.textContent='🌐';
-var notifBtn=n('button',{className:'hero-btn'});notifBtn.innerHTML='🔔<span class="hero-badge">3</span>';
-right.appendChild(langBtn);right.appendChild(notifBtn);
-top.appendChild(left);top.appendChild(right);hero.appendChild(top);
-
-var search=n('div',{className:'search-bar',onclick:function(){S.tab='search';render()}});
-search.innerHTML='<span class="ico">🔍</span><span class="txt">'+t('tag')+'</span>';
-hero.appendChild(search);pg.appendChild(hero);
-
-// Categories
-var cats=n('div',{className:'cats'});
-[['nursery','🏫','#fce4ec'],['summer_club','☀️','#fff8e1'],['activity','⚽','#e0f7fa'],['babysitter','👩‍👧','#f3e5f5']].forEach(function(c){
-var ci=n('div',{className:'cat-i',onclick:function(){S.tab='search';S.filterType=c[0];render()}});
-ci.appendChild(n('div',{className:'cat-ic',style:{background:c[2]}},c[1]));
-ci.appendChild(n('div',{className:'cat-lb'},typeLabel(c[0])));
-cats.appendChild(ci)});
-pg.appendChild(cats);
-
-// Featured
-var sec1=n('div',{className:'sec'});var st1=n('div',{className:'sec-t'});st1.appendChild(n('h3',{},t('featured')+' 🔥'));st1.appendChild(n('a',{href:'#',onclick:function(e){e.preventDefault();S.tab='search';render()}},t('viewAll')));sec1.appendChild(st1);pg.appendChild(sec1);
-
-var feat=n('div',{className:'featured'});
-LISTINGS.filter(function(l){return l.featured}).forEach(function(l){
-var fc=n('div',{className:'feat-card',style:{background:l.gradient},onclick:function(){S.detail=l;S.page='detail';render()}});
-fc.appendChild(n('div',{className:'feat-badge'},typeLabel(l.type)));
-var ov=n('div',{className:'feat-overlay'});ov.appendChild(n('div',{className:'feat-name'},ln(l)));
-ov.appendChild(n('div',{className:'feat-meta'},'⭐ '+l.rating+' · 📍 '+areaLabel(l.area)+' · '+t('from')+' '+l.prices[0].price+' '+t('kd')));
-fc.appendChild(ov);feat.appendChild(fc)});
-pg.appendChild(feat);
-
-// Offer Banner
-var offer=n('div',{className:'offer-banner',style:{background:'linear-gradient(135deg,#6366f1,#a78bfa)',color:'#fff'}});
-offer.innerHTML='<div style="font-size:1.1rem;font-weight:900">'+(S.lang==='ar'?'☀️ خصم ٢٠٪ على النوادي الصيفية':'☀️ 20% OFF Summer Clubs')+'</div><div style="font-size:.72rem;opacity:.8;margin-top:4px">'+(S.lang==='ar'?'استخدم كود: SUMMER2026':'Use code: SUMMER2026')+'</div>';
-pg.appendChild(offer);
-
-// Recommended
-var sec2=n('div',{className:'sec'});var st2=n('div',{className:'sec-t'});st2.appendChild(n('h3',{},t('recommended')));st2.appendChild(n('a',{href:'#'},t('viewAll')));sec2.appendChild(st2);pg.appendChild(sec2);
-
-LISTINGS.slice(0,4).forEach(function(l){pg.appendChild(renderListingCard(l))});
-
-return pg}
-
-// ═══ LISTING CARD ═══
-function renderListingCard(l){
-var card=n('div',{className:'lcard',onclick:function(){S.detail=l;S.page='detail';render()}});
-var img=n('div',{className:'lcard-img',style:{background:l.gradient}});
-img.appendChild(n('div',{className:'lcard-badge',style:{background:TYPE_COLORS[l.type]}},typeLabel(l.type)));
-var fav=n('button',{className:'lcard-fav',onclick:function(e){e.stopPropagation();S.favs[l.id]=!S.favs[l.id];render()}});fav.textContent=S.favs[l.id]?'❤️':'🤍';
-img.appendChild(fav);
-img.appendChild(n('div',{style:{position:'absolute',bottom:14,left:14,right:14,display:'flex',gap:6}},l.photos.map(function(p){return n('span',{style:{fontSize:'1.6rem',filter:'drop-shadow(0 2px 4px rgba(0,0,0,.3))'}},p)})));
-card.appendChild(img);
-
-var body=n('div',{className:'lcard-body'});
-body.appendChild(n('div',{className:'lcard-name'},ln(l)));
-body.appendChild(n('div',{className:'lcard-loc'},'📍 '+areaLabel(l.area)+' · '+la(l)));
-var row=n('div',{className:'lcard-row'});
-row.appendChild(n('div',{className:'lcard-rating',innerHTML:'⭐ <b>'+l.rating+'</b> ('+l.reviews+' '+t('reviews')+')'}));
-row.appendChild(n('div',{className:'lcard-price'},t('from')+' '+l.prices[0].price+' '+t('kd')));
-body.appendChild(row);
-
-var tags=n('div',{className:'lcard-tags'});
-tags.appendChild(n('span',{className:'lcard-tag'},t('age')+': '+l.age_min+'-'+l.age_max+' '+t('years')));
-if(l.transport)tags.appendChild(n('span',{className:'lcard-tag'},'🚌 '+t('bus')));
-l.facilities.slice(0,3).forEach(function(f){tags.appendChild(n('span',{className:'lcard-tag'},(FACILITY_ICONS[f]||'')+' '+t(f)))});
-body.appendChild(tags);card.appendChild(body);
-return card}
-
-// ═══ DETAIL ═══
-function renderDetail(){
-var l=S.detail;var pg=n('div',{className:'pg on',style:{paddingBottom:'80px'}});
-
-// Hero image
-var hero=n('div',{className:'detail-hero',style:{background:l.gradient}});
-hero.appendChild(n('div',{className:'detail-overlay'}));
-hero.appendChild(n('button',{className:'detail-back',onclick:function(){S.page='home';S.detail=null;S.subPage=null;render()}},'←'));
-hero.appendChild(n('div',{style:{position:'absolute',bottom:20,left:0,right:0,display:'flex',justifyContent:'center',gap:10}},l.photos.map(function(p){return n('span',{style:{fontSize:'2.5rem',filter:'drop-shadow(0 2px 8px rgba(0,0,0,.3))'}},p)})));
-pg.appendChild(hero);
-
-// Info card
-var body=n('div',{className:'detail-body'});
-var card=n('div',{className:'detail-card'});
-card.appendChild(n('div',{className:'detail-type',style:{color:TYPE_COLORS[l.type]}},TYPE_ICONS[l.type]+' '+typeLabel(l.type)));
-card.appendChild(n('div',{className:'detail-name'},ln(l)));
-card.appendChild(n('div',{className:'detail-loc'},'📍 '+areaLabel(l.area)+' · '+la(l)));
-var stats=n('div',{className:'detail-stats'});
-stats.appendChild(n('div',{className:'detail-stat',innerHTML:'⭐ <b>'+l.rating+'</b> ('+l.reviews+')'}));
-stats.appendChild(n('div',{className:'detail-stat',innerHTML:'👶 <b>'+l.age_min+'-'+l.age_max+'</b> '+t('years')}));
-if(l.transport)stats.appendChild(n('div',{className:'detail-stat'},'🚌 '+t('bus')));
-card.appendChild(stats);body.appendChild(card);pg.appendChild(body);
-
-// Description
-var desc=n('div',{className:'detail-section'});desc.appendChild(n('h4',{},t('description')));
-desc.appendChild(n('p',{style:{fontSize:'.82rem',color:'var(--t2)',lineHeight:'1.7'}},ld(l)));pg.appendChild(desc);
-
-// Facilities
-var fac=n('div',{className:'detail-section'});fac.appendChild(n('h4',{},t('facilities')));
-var fg=n('div',{className:'facility-grid'});
-l.facilities.forEach(function(f){fg.appendChild(n('div',{className:'facility'},(FACILITY_ICONS[f]||'')+' '+t(f)))});
-fac.appendChild(fg);pg.appendChild(fac);
-
-// Packages
-var pkgs=n('div',{className:'detail-section'});pkgs.appendChild(n('h4',{},t('packages')));
-l.prices.forEach(function(p,i){
-var pc=n('div',{className:'pkg-card'+(i===0?' on':'')});
-pc.appendChild(n('div',{className:'pkg-name'},lp(p)));
-pc.appendChild(n('div',{className:'pkg-price'},p.price+' '+t('kd')));
-pc.appendChild(n('div',{className:'pkg-dur'},p.dur==='month'?t('monthPlan'):p.dur==='week'?t('weekPlan'):t('dailyPlan')));
-pkgs.appendChild(pc)});pg.appendChild(pkgs);
-
-// Schedule
-var sched=n('div',{className:'detail-section'});sched.appendChild(n('h4',{},t('schedule')));
-sched.appendChild(n('div',{style:{background:'var(--card)',borderRadius:'12px',padding:'12px',border:'1px solid var(--border)',fontSize:'.78rem',color:'var(--t2)'}},t('sunToThu')+' · 7:30 AM - 2:00 PM'));
-pg.appendChild(sched);
-
-// Action bar
-var bar=n('div',{className:'action-bar'});
-bar.appendChild(n('button',{className:'action-btn btn-wa',onclick:function(){window.open('https://wa.me/'+l.whatsapp.replace('+',''),'_blank')}},'💬 WhatsApp'));
-bar.appendChild(n('button',{className:'action-btn btn-primary',onclick:function(){S.showBooking=true;S.bookingConfirmed=false;S.selectedPkg=0;S.coupon='';S.couponOk=false;S.payMethod='debit';render()}},t('bookNow')));
-pg.appendChild(bar);
-
-return pg}
-
-// ═══ SEARCH ═══
-function renderSearch(){
-var pg=n('div',{className:'pg on'});
-pg.appendChild(n('div',{style:{padding:'20px 16px 10px',fontSize:'1.3rem',fontWeight:'900'}},t('search')));
-
-// Filter tabs
-var tabs=n('div',{style:{display:'flex',gap:'6px',padding:'0 16px 12px',overflowX:'auto'}});
-['all','nursery','summer_club','activity','babysitter'].forEach(function(tp){
-var active=(!S.filterType&&tp==='all')||(S.filterType===tp);
-var btn=n('button',{style:{padding:'7px 16px',borderRadius:'20px',background:active?'var(--primary)':'var(--card)',color:active?'#fff':'var(--t2)',border:'1px solid '+(active?'var(--primary)':'var(--border)'),fontSize:'.7rem',fontWeight:'600',cursor:'pointer',fontFamily:'inherit',whiteSpace:'nowrap'},onclick:function(){S.filterType=tp==='all'?null:tp;render()}});
-btn.textContent=(tp==='all'?t('all'):TYPE_ICONS[tp]+' '+typeLabel(tp));
-tabs.appendChild(btn)});
-pg.appendChild(tabs);
-
-// Area filter
-var areas=n('div',{style:{display:'flex',gap:'5px',padding:'0 16px 12px',overflowX:'auto'}});
-['','salmiya','hawalli','farwaniya','sabahSalem','jahra','capital'].forEach(function(a){
-var active=S.filterArea===a;
-areas.appendChild(n('button',{style:{padding:'5px 12px',borderRadius:'16px',background:active?'#f0ecff':'var(--card)',color:active?'var(--primary)':'var(--t3)',border:'1px solid var(--border)',fontSize:'.6rem',fontWeight:'600',cursor:'pointer',fontFamily:'inherit',whiteSpace:'nowrap'},onclick:function(){S.filterArea=a;render()}},a?areaLabel(a):t('allAreas')))});
-pg.appendChild(areas);
-
-// Results
-var results=LISTINGS.filter(function(l){
-if(S.filterType&&l.type!==S.filterType)return false;
-if(S.filterArea&&l.area!==S.filterArea)return false;
-return true});
-
-results.forEach(function(l){pg.appendChild(renderListingCard(l))});
-if(results.length===0)pg.appendChild(n('div',{style:{textAlign:'center',padding:'50px',color:'var(--t3)',fontSize:'.88rem'}},'😢 '+(S.lang==='ar'?'لا توجد نتائج':'No results found')));
-return pg}
-
-// ═══ FAVORITES ═══
-function renderFavs(){
-var pg=n('div',{className:'pg on'});pg.appendChild(n('div',{style:{padding:'20px 16px 10px',fontSize:'1.3rem',fontWeight:'900'}},t('favs')+' ❤️'));
-var favList=LISTINGS.filter(function(l){return S.favs[l.id]});
-if(favList.length===0)pg.appendChild(n('div',{style:{textAlign:'center',padding:'60px',color:'var(--t3)'},innerHTML:'<div style="font-size:3rem;margin-bottom:10px">💝</div>'+(S.lang==='ar'?'لم تضف أي مفضلات بعد':'No favorites yet')}));
-else favList.forEach(function(l){pg.appendChild(renderListingCard(l))});
-return pg}
-
-// ═══ BOOKINGS ═══
-function renderBookings(){
-var pg=n('div',{className:'pg on'});
-pg.appendChild(n('div',{style:{padding:'20px 16px 10px',fontSize:'1.3rem',fontWeight:'900'}},t('myBookings')));
-
-// Demo bookings
-var bookings=[
-{id:'WB-2847',listing:'Fun Summer Club',listing_ar:'نادي الصيف المرح',pkg:'Monthly',pkg_ar:'شهري',amount:120,status:'confirmed',date:'2025-06-01',end:'2025-06-30',color:'#6366f1',progress:65},
-{id:'WB-2845',listing:'Swimming Academy',listing_ar:'أكاديمية السباحة',pkg:'8 Sessions',pkg_ar:'٨ حصص',amount:45,status:'completed',date:'2025-05-15',end:'2025-06-10',color:'#0ea5e9',progress:100},
-{id:'WB-2840',listing:'Al Noor Nursery',listing_ar:'حضانة النور',pkg:'Full Month',pkg_ar:'شهري كامل',amount:180,status:'pending',date:'2025-06-01',end:'2025-06-30',color:'#ec4899',progress:10}
-];
-
-var statusLabels={confirmed:{ar:'مؤكد',en:'Confirmed',bg:'#d1fae5',c:'#065f46'},completed:{ar:'مكتمل',en:'Completed',bg:'#e0e7ff',c:'#3730a3'},pending:{ar:'قيد الانتظار',en:'Pending',bg:'#fef3c7',c:'#92400e'},cancelled:{ar:'ملغي',en:'Cancelled',bg:'#fee2e2',c:'#991b1b'}};
-
-bookings.forEach(function(b){
-var card=n('div',{style:{background:'#fff',borderRadius:'16px',padding:'16px',margin:'0 16px 10px',boxShadow:'0 2px 8px rgba(0,0,0,.04)',border:'1px solid var(--border)'}});
-// Top row
-var top=n('div',{style:{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:'10px'}});
-top.appendChild(n('span',{style:{fontFamily:'monospace',fontSize:'.72rem',color:'var(--t3)',fontWeight:'600'}},'#'+b.id));
-var st=statusLabels[b.status];
-top.appendChild(n('span',{style:{fontSize:'.65rem',fontWeight:'700',padding:'3px 10px',borderRadius:'8px',background:st.bg,color:st.c}},st[isRtl()?'ar':'en']));
-card.appendChild(top);
-
-// Listing name
-card.appendChild(n('div',{style:{fontSize:'.95rem',fontWeight:'700',marginBottom:'4px'}},isRtl()?b.listing_ar:b.listing));
-card.appendChild(n('div',{style:{fontSize:'.72rem',color:'var(--t2)',marginBottom:'8px'}},(isRtl()?b.pkg_ar:b.pkg)+' · '+b.amount+' '+(isRtl()?'د.ك':'KD')));
-card.appendChild(n('div',{style:{fontSize:'.65rem',color:'var(--t3)',marginBottom:'8px',direction:'ltr'}},b.date+' → '+b.end));
-
-// Progress bar
-if(b.status!=='completed'&&b.status!=='cancelled'){
-var bar=n('div',{style:{height:'6px',background:'#f1f5f9',borderRadius:'3px',overflow:'hidden'}});
-bar.appendChild(n('div',{style:{height:'100%',width:b.progress+'%',background:'linear-gradient(90deg,'+b.color+','+b.color+'88)',borderRadius:'3px'}}));
-card.appendChild(bar);
-}
-
-pg.appendChild(card);
-});
-
-return pg}
-
-// ═══ PROFILE ═══
-function renderProfile(){
-var pg=n('div',{className:'pg on'});
-
-var header=n('div',{className:'prof-header'});
-header.appendChild(n('div',{className:'prof-avatar'},'🧔‍♂️'));
-header.appendChild(n('div',{className:'prof-name'},USER[S.lang==='ar'?'name_ar':'name_en']));
-header.appendChild(n('div',{className:'prof-phone',style:{direction:'ltr'}},USER.phone));
-var kids=n('div',{className:'prof-kids'});
-USER.kids.forEach(function(k){kids.appendChild(n('div',{className:'prof-kid'},(k.gender==='girl'?'👧':'👦')+' '+k.name+' ('+k.age+')'))});
-header.appendChild(kids);pg.appendChild(header);
-
-var menu=[
-['👶',t('kids'),'#e8f5e9',function(){S.subPage='kids';render()}],
-['📋',t('myBookings'),'#e3f2fd',function(){S.tab='bookings';render()}],
-['❤️',t('favs'),'#fce4ec',function(){S.tab='favs';render()}],
-['🏷️',t('offers'),'#fff8e1',function(){S.subPage='offers';render()}],
-['🌐',t('lang'),'#f3e5f5',function(){S.lang=S.lang==='ar'?'en':'ar';render()}],
-['🔔',isRtl()?'الإشعارات':'Notifications','#e0f7fa',function(){S.subPage='notifs';render()}],
-['⚙️',t('settings'),'#f5f5f5',function(){S.subPage='settings';render()}],
-['❓',t('help'),'#e0f7fa',function(){S.subPage='help';render()}],
-['🚪',t('logout'),'#ffebee',function(){S.loggedIn=false;S.otpSent=false;S.otp='';S.phone='';S.subPage=null;render()}]
-];
-var menuWrap=n('div',{style:{marginTop:'12px',background:'var(--card)',borderRadius:'16px',overflow:'hidden',margin:'12px 16px'}});
-menu.forEach(function(m){
-var mi=n('div',{className:'menu-item',onclick:m[3]||null});
-mi.appendChild(n('div',{className:'menu-ico',style:{background:m[2]}},m[0]));
-mi.appendChild(n('span',{className:'menu-lbl'},m[1]));
-mi.appendChild(n('span',{className:'menu-arr'},'←'));
-menuWrap.appendChild(mi)});
-pg.appendChild(menuWrap);
-
-
-pg.appendChild(n('div',{style:{textAlign:'center',padding:'16px',fontSize:'.6rem',color:'var(--t3)'}},'Wain v1.0 — Ali AlEnezi · @SiteQ8'));
-return pg}
-
-// ═══ NAV ═══
-function renderNav(root){
-var nav=n('div',{className:'nav'});
-[['home','🏠',t('home')],['search','🔍',t('search')],['favs','❤️',t('favs')],['bookings','📋',t('bookings')],['profile','👤',t('profile')]].forEach(function(tab){
-var ni=n('div',{className:'nav-i'+(S.tab===tab[0]?' on':''),onclick:function(){S.tab=tab[0];S.page='home';S.detail=null;S.subPage=null;render()}});
-ni.appendChild(n('div',{className:'ic'},tab[1]));ni.appendChild(n('div',{className:'lb'},tab[2]));nav.appendChild(ni)});
-root.appendChild(nav)}
-
-// ═══ INIT ═══
-render();
-
-</script>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#home"><img src="logo.svg" width="40" height="40" alt=""><span data-ar="وين" data-en="Wain">وين</span></a>
+    <nav class="tabs" data-label-ar="أقسام الصفحة" data-label-en="Sections" aria-label="أقسام الصفحة"></nav>
+    <div class="tools">
+      <a class="sq-l" href="about/"><span data-l="ar" lang="ar">عن الأداة</span><span data-l="en" lang="en">About</span></a>
+      <button type="button" class="sq-l" data-tour><span data-l="ar" lang="ar">جولة</span><span data-l="en" lang="en">Tour</span></button>
+      <button type="button" id="lang-btn" lang="en">English</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="view"></main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p data-ar="نموذج تجريبي من عمل علي العنزي، فالأماكن والأشخاص والأسعار فيه وهمية، ولا يرسل منه حجز ولا مبلغ." data-en="A demo by Ali AlEnezi. The places, people and prices in it are made up, and no booking or payment leaves the page.">نموذج تجريبي من عمل علي العنزي، فالأماكن والأشخاص والأسعار فيه وهمية، ولا يرسل منه حجز ولا مبلغ.</p>
+    <nav data-label-ar="روابط" data-label-en="Links" aria-label="روابط">
+      <a href="admin.html" id="admin-link" data-ar="لوحة الإدارة" data-en="Admin panel">لوحة الإدارة</a>
+      <a href="https://github.com/SiteQ8/Wain" data-ar="الشيفرة على GitHub" data-en="Code on GitHub">الشيفرة على GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+<dialog id="sign" aria-labelledby="sign-title"></dialog>
+<p id="toast" role="status"></p>
+<noscript><p class="wrap">تحتاج الصفحة إلى جافاسكربت لتعمل. This page needs JavaScript.</p></noscript>
+
+<script src="data.js"></script>
+<script src="common.js"></script>
+<script src="app.js"></script>
+<!-- guide -->
+<dialog class="sq sq-notice" id="sq-notice" aria-labelledby="sq-nh" aria-describedby="sq-np">
+  <div class="sq-in">
+    <img src="about/mark.svg" width="52" height="52" alt="">
+    <h2 id="sq-nh"><span data-l="ar" lang="ar" dir="rtl">تنويه</span><span data-l="en" lang="en" dir="ltr">Disclaimer</span></h2>
+    <p id="sq-np"><span data-l="ar" lang="ar" dir="rtl">وين عمل مستقل لعلي العنزي، وهو نموذج تجريبي وليس خدمة، فالأماكن والأشخاص والأسعار فيه وهمية، ولا يرسل منه حجز ولا مبلغ ولا رسالة.</span><span data-l="en" lang="en" dir="ltr">Wain is independent work by Ali AlEnezi. It is a demo and not a service: the places, people and prices are made up, and no booking, payment or message is sent.</span></p>
+    <div class="sq-go">
+      <button type="button" class="sq-btn" data-enter autofocus><span data-l="ar" lang="ar" dir="rtl">ابدأ الاستخدام</span><span data-l="en" lang="en" dir="ltr">Continue</span></button>
+      <button type="button" class="sq-text" data-tour><span data-l="ar" lang="ar" dir="rtl">جولة في الأداة</span><span data-l="en" lang="en" dir="ltr">Take the tour</span></button>
+    </div>
+  </div>
+</dialog>
+<dialog class="sq sq-tour" id="sq-tour" aria-label="جولة في الأداة | A tour of the tool">
+  <div class="sq-ring" aria-hidden="true"></div>
+  <div class="sq-card">
+    <p class="sq-n"></p>
+    <div aria-live="polite">
+      <div class="sq-step" data-at=".finder" hidden><h2><span data-l="ar" lang="ar" dir="rtl">ابدأ من البحث</span><span data-l="en" lang="en" dir="ltr">Start with a search</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اختر النوع والمنطقة وعمر الطفل، فتظهر الأماكن التي تناسبه.</span><span data-l="en" lang="en" dir="ltr">Choose a type, an area and the age of the child, and the places that fit appear.</span></p></div>
+      <div class="sq-step" data-at=".kinds" hidden><h2><span data-l="ar" lang="ar" dir="rtl">أربعة أنواع</span><span data-l="en" lang="en" dir="ltr">Four types</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اضغط على نوع لترى أماكنه وحدها، وتحت كل اسم عددها.</span><span data-l="en" lang="en" dir="ltr">Press a type to see its places only. The number is under each name.</span></p></div>
+      <div class="sq-step" data-at=".featured" hidden><h2><span data-l="ar" lang="ar" dir="rtl">صفحة المكان</span><span data-l="en" lang="en" dir="ltr">The page of a place</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اضغط على اسم المكان لترى أعماره ومواعيده وأسعاره، ثم احجز منه.</span><span data-l="en" lang="en" dir="ltr">Press the name of a place to see its ages, hours and prices, then book it.</span></p></div>
+      <div class="sq-step" data-at=".offer" hidden><h2><span data-l="ar" lang="ar" dir="rtl">رمز للتجربة</span><span data-l="en" lang="en" dir="ltr">A code to try</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اكتبه في صفحة الحجز لترى كيف يحسب الخصم ومتى يرفض الرمز.</span><span data-l="en" lang="en" dir="ltr">Enter it when you book to see how the discount is worked out and when a code is refused.</span></p></div>
+      <div class="sq-step" data-at="[data-tab=&quot;bookings&quot;]" hidden><h2><span data-l="ar" lang="ar" dir="rtl">حجوزاتي</span><span data-l="en" lang="en" dir="ltr">Bookings</span></h2><p><span data-l="ar" lang="ar" dir="rtl">هنا حالة كل طلب، وتتغير حين تقبله أو ترفضه لوحة الإدارة.</span><span data-l="en" lang="en" dir="ltr">The state of each request, which changes when the admin panel approves or rejects it.</span></p></div>
+      <div class="sq-step" data-at="#admin-link" hidden><h2><span data-l="ar" lang="ar" dir="rtl">لوحة الإدارة</span><span data-l="en" lang="en" dir="ltr">The admin panel</span></h2><p><span data-l="ar" lang="ar" dir="rtl">هذه هي الجهة الأخرى، ومنها تقبل الطلبات وتخفي الأماكن وتضيف رموز الخصم.</span><span data-l="en" lang="en" dir="ltr">The other side, where you approve requests, hide places and add discount codes.</span></p></div>
+    </div>
+    <div class="sq-go">
+      <button type="button" class="sq-btn" data-next><span class="more"><span data-l="ar" lang="ar" dir="rtl">التالي</span><span data-l="en" lang="en" dir="ltr">Next</span></span><span class="last"><span data-l="ar" lang="ar" dir="rtl">إنهاء</span><span data-l="en" lang="en" dir="ltr">Done</span></span></button>
+      <button type="button" class="sq-text" data-back><span data-l="ar" lang="ar" dir="rtl">السابق</span><span data-l="en" lang="en" dir="ltr">Back</span></button>
+      <button type="button" class="sq-text" data-end><span data-l="ar" lang="ar" dir="rtl">إنهاء الجولة</span><span data-l="en" lang="en" dir="ltr">End the tour</span></button>
+    </div>
+  </div>
+</dialog>
+<script src="about/guide.js" data-key="wain-notice" defer></script>
+<!-- /guide -->
 </body>
 </html>
