@@ -167,7 +167,7 @@ function book(id) {
         const line = (name, value) => h('div', {}, h('dt', {}, name), h('dd', {}, value));
         cost.replaceChildren(line(say('السعر', 'Price'), money(full)), ...(draft.off ? [line(say(`خصم ${draft.off}%`, `${draft.off}% off`), money(Math.round((full - total) * 1000) / 1000))] : []), line(say('المجموع', 'Total'), money(total)));
         const kid = kids[draft.kid];
-        problem.textContent = tooOld() ? say(`عمر ${word(kid)} ${age(kid.age)}، والمكان للأعمار ${ages(l)}.`, `${word(kid)} is ${age(kid.age)} old, and the ages here are ${ages(l).toLowerCase()}.`) : '';
+        problem.textContent = tooOld() ? say(`عمر ${word(kid)} ${age(kid.age)}، والأعمار المقبولة ${ages(l)}.`, `${word(kid)} is ${age(kid.age)} old, and the ages here are ${ages(l).toLowerCase()}.`) : '';
     };
     const tryCode = () => {
         const code = allCodes().find((c) => c.code === draft.typed.trim().toUpperCase());
@@ -282,7 +282,7 @@ function account() {
         h('section', {}, h('h2', {}, say('الإشعارات', 'Notices')),
             h('ul', { class: 'list' }, allNotices().map((n) => h('li', {}, n.unread ? h('strong', {}, word(n)) : h('span', {}, word(n)), h('span', { class: 'meta' }, day(inDays(n.days))))))),
         h('section', {}, h('h2', {}, say('رموز الخصم', 'Discount codes')),
-            h('ul', { class: 'list' }, allCodes().filter((c) => c.on).map((c) => h('li', {}, h('span', {}, h('strong', {}, c.code), ' ', word(c)), h('span', {}, `${c.off}%`))))),
+            h('ul', { class: 'list codes' }, allCodes().filter((c) => c.on).map((c) => h('li', {}, h('span', {}, h('strong', {}, c.code), ' ', word(c)), h('span', {}, `${c.off}%`))))),
         help)];
 }
 

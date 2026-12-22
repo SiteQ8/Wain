@@ -68,17 +68,17 @@ There is no phone app, no server and no payment. The demo does not use Firebase,
 <!-- about -->
 ## About
 
-Wain is a demo of an app where parents in Kuwait look for a nursery, a summer club, an activity or a babysitter and book it, with an admin panel that approves or rejects the requests. It is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait. It shows a booking app from both sides before you build one. A request made on the parents’ page reaches the admin panel in the same tab, and the design of the database comes with it.
+Wain is a demo of an app where parents in Kuwait look for a nursery, a summer club, an activity or a babysitter and book it, with an admin panel that approves or rejects the requests. It is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait. The demo shows a booking app from both sides before you build one. A request made on the parents’ page reaches the admin panel in the same tab, and the design of the database is kept with the code.
 
 <div dir="rtl">
 
 ## عن الأداة
 
-وين نموذج لتطبيق يبحث فيه الأهالي في الكويت عن حضانة أو ناد صيفي أو نشاط أو مربية ثم يحجزون، ومعه لوحة إدارة تقبل الطلبات أو ترفضها.
+وين نموذج لتطبيق يبحث فيه الأهالي في الكويت عن حضانة أو ناد صيفي أو نشاط أو مربية ثم يحجزون، وله لوحة إدارة تقبل الطلبات أو ترفضها.
 
 أعدها [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات في الكويت.
 
-يصلح لمن يريد أن يرى تطبيق حجز من جهتيه قبل أن يبنيه، فالطلب الذي تكتبه في صفحة الأهالي يصل إلى لوحة الإدارة في التبويب نفسه، ومعه تصميم قاعدة البيانات.
+يصلح هذا النموذج لمن يريد أن يرى تطبيق حجز من جهتيه قبل أن يبنيه، فالطلب الذي تكتبه في صفحة الأهالي يصل إلى لوحة الإدارة في التبويب نفسه، وتصميم قاعدة البيانات محفوظ مع الشيفرة.
 
 </div>
 <!-- /about -->

@@ -104,7 +104,7 @@ function codes() {
         memory.codes.unshift({ code: name, off: Number(off.value) });
         keep();
         draw();
-        toast(say(`أضفت الرمز ${name}، وجربه الآن في صفحة الأهالي`, `The code ${name} is added. Try it on the parents’ page`));
+        toast(say(`أضفت الرمز ${name}، فجربه الآن في صفحة الأهالي`, `The code ${name} is added. Try it on the parents’ page`));
     };
     return [intro(say('رموز الخصم', 'Discount codes')),
         h('form', { class: 'new', on: { submit: add } }, field(say('الرمز', 'Code'), code), field(say('الخصم %', 'Discount %'), off), h('button', { class: 'btn' }, say('أضف الرمز', 'Add the code'))),
@@ -129,7 +129,7 @@ function settings() {
     const mark = (yes) => (yes ? say('نعم', 'Yes') : say('لا', 'No'));
     return [intro(say('الإعدادات', 'Settings')),
         h('section', {}, h('h2', {}, say('الدفع', 'Payment')), turn(say('اسمح بالدفع نقدا عند الوصول', 'Allow cash on arrival'), memory.cash, (on) => { memory.cash = on; })),
-        h('section', {}, h('h2', {}, say('الصلاحيات في قواعد قاعدة البيانات', 'What each role may do in the database rules')),
+        h('section', {}, h('h2', {}, say('صلاحيات كل دور في قاعدة البيانات', 'What each role may do in the database')),
             table([['العمل', 'Task'], ['مدير', 'Admin'], ['مشرف', 'Sub-admin'], ['صاحب مكان', 'Owner of a place']], ROLES.map(([[ar, en], ...who]) => [h('strong', {}, say(ar, en)), ...who.map(mark)])))];
 }
 
