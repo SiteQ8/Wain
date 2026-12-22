@@ -1,158 +1,88 @@
-<div align="center">
+<!-- logo -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/about/logo-dark.svg">
+    <img src="docs/about/logo.svg" height="84" alt="Wain">
+  </picture>
+</p>
+<!-- /logo -->
 
-<img src="docs/banner.svg" alt="Wain Banner" width="700" />
+# Wain
 
-<br/><br/>
+A working demo of an app where parents in Kuwait find a nursery, a summer club, an activity or a babysitter and book it. It runs in the browser, in Arabic and English, with an admin panel on the other side.
 
-<img src="docs/logo.svg" alt="Wain Logo" width="100" />
+Try it: https://siteq8.github.io/Wain/
 
-### Wain | وين
-
-**Kuwait Kids Activities, Summer Clubs, Nurseries & Babysitters**
-
-[![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?style=flat-square&logo=flutter)]()
-[![Firebase](https://img.shields.io/badge/Firebase-Backend-FFCA28?style=flat-square&logo=firebase)]()
-[![React](https://img.shields.io/badge/React-Admin-61DAFB?style=flat-square&logo=react)]()
-[![Bilingual](https://img.shields.io/badge/AR_|_EN-Bilingual-6366f1?style=flat-square)]()
-
-**"وين تبي تروح؟"**، Help parents in Kuwait discover, compare, and book the best activities for their kids.
-
-[**Live Demo**](https://siteq8.github.io/Wain) · [**Firestore Schema**](firebase/firestore-schema.md) · [**Flutter Models**](flutter-app/lib/models/)
-
-</div>
-
----
-
-## Live Demo
-
-**[siteq8.github.io/Wain](https://siteq8.github.io/Wain)**, Enter any phone → Send OTP → Any 4 digits → Explore!
-
----
-
-## Features
-
-### User App
-- **OTP Login**: Phone + 4-digit code + quick demo login
-- **Home**: "وين تبي تروح?" search, featured slider, categories, recommendations
-- **Search**: Filter by area, type, age, rating, transport. 15 listings
-- **Detail**: Gallery, prices, facilities, reviews, WhatsApp/Call, Book Now
-- **Booking**: Package selection, dates, coupon codes, status tracking
-- **Favorites**: Save and manage favorite listings
-- **Profile**: Kids management, booking history, AR/EN toggle, logout
-- **Bilingual**: Full Arabic (RTL) and English (LTR) with one-tap switch
-
-### Admin Dashboard
-- **Roles**: Super Admin, Sub-Admin, Nursery Owner
-- **Listings**: CRUD, photos, pricing, availability, featured toggle
-- **Bookings**: View all, approve/reject, status management
-- **Users**: View parents, block/verify
-- **Reviews**: Approve or hide, respond
-- **Coupons**: Create codes, discount %, validity
-- **Analytics**: Bookings, revenue, popular areas, top-rated
-
-### Payments
-- Payment gateway integration
-- Debit card
-- Cash on arrival (admin toggle)
-
----
+![The first screen, with the search, the four types and the featured places](docs/about/shot-en.webp)
 
 ## Demo data
 
-Demo data: the results shown here are hardcoded samples that only show how the tool works. Every brand, domain and organisation in them is fictional. This covers the listings, bookings, users and figures in the app and in the admin dashboard.
+Every place, person, price, rating and booking in the demo is made up, and there are no phone numbers. No booking, payment or message is sent, and nothing you type leaves the browser.
 
-بيانات تجريبية: النتائج المعروضة هنا عينات ثابتة مضمّنة في الشيفرة لتوضيح طريقة عمل الأداة فقط، وكل العلامات التجارية والنطاقات والجهات الواردة فيها وهمية.
+بيانات تجريبية: كل مكان وشخص وسعر وتقييم وحجز في النموذج وهمي، ولا أرقام هواتف فيه، ولا يرسل منه حجز ولا مبلغ ولا رسالة، ولا يخرج ما تكتبه من المتصفح.
 
-## 15 Demo Listings
+## What you can try
 
-| # | Name | Type | Area | Age | Price | Rating |
-|---|------|------|------|-----|-------|--------|
-| 1 | 🏊 Fun Summer Club | Camp | Salmiya | 4-12 | 120 KD/mo | 4.8 |
-| 2 | 👶 Al Noor Nursery | Nursery | Hawalli | 0.5-4 | 180 KD/mo | 4.9 |
-| 3 | 🏊 Swimming Academy | Activity | S. Salem | 3-16 | 45 KD/8s | 4.7 |
-| 4 | ⛺ Adventure Camp | Camp | Farwaniya | 6-14 | 95 KD/mo | 4.6 |
-| 5 | 🎒 Future Buds | Nursery | Capital | 1-4 | 200 KD/mo | 4.5 |
-| 6 | 👩‍👧 Um Sarah | Sitter | Hawalli | 0-10 | 3 KD/hr | 4.9 |
-| 7 | 🤖 Robotics Center | Activity | Salmiya | 7-16 | 60 KD/co | 4.8 |
-| 8 | 🎨 Art Studio | Activity | Jahra | 4-14 | 35 KD/mo | 4.4 |
-| 9 | ⚽ Sports Camp | Camp | Capital | 5-15 | 85 KD/mo | 4.7 |
-| 10 | 👸 Princesses Nursery | Nursery | S. Salem | 1-5 | 220 KD/mo | 4.8 |
-| 11 | 👨‍🍳 Cooking Club | Activity | Salmiya | 5-14 | 30 KD/4s | 4.6 |
-| 12 | 👩‍👧‍👦 Nanny Maria | Sitter | Farwaniya | 0-8 | 3.5 KD/hr | 4.7 |
-| 13 | ⚽ Football Academy | Activity | Farwaniya | 4-16 | 50 KD/mo | 4.9 |
-| 14 | 🎭 Creators Camp | Camp | Hawalli | 4-12 | 75 KD/mo | 4.5 |
-| 15 | 🐥 Little Bird Nursery | Nursery | Jahra | 0.5-3 | 100 KD/mo | 4.3 |
+On the parents' page:
 
----
+- Search by type, area and the age of the child, by name, or for places with transport, then order the results by rating or price.
+- Open a place to see its ages, hours, facilities, prices and reviews, and save it for later.
+- Sign in with any 8 digits and then any 4, or go straight to the demo account.
+- Book a place: choose a package, a child and a first day, then enter a discount code. `SUMMER25` takes 25% off the summer clubs and `WAIN10` takes 10% off anything. `NEWUSER` and `FIRST50` are refused, with the reason.
+- Follow your bookings, cancel one that has not started, and review one that has finished.
 
-## Firestore Schema
+In the admin panel, linked at the foot of the page:
 
-8 collections: `users` · `kids` · `listings` · `bookings` · `reviews` · `coupons` · `notifications` · `admins`
+- Approve or reject the requests that are waiting.
+- Choose the featured places and hide others.
+- Block an account, show or hide a review, add a discount code or a notice, and turn off cash on arrival.
 
-Each listing: type, name_ar/en, area, geo, prices, age range, photos, rating, facilities, transport, featured, whatsapp, phone
+The two pages share what you change as long as you stay in the same browser tab. Closing the tab brings back the sample data.
 
-See full schema: [`firebase/firestore-schema.md`](firebase/firestore-schema.md)
-
----
-
-## Project Structure
-
-```
-Wain/
-├── docs/                    ← Live Demo (GitHub Pages)
-│   ├── index.html           ← Full app (46KB, 15 listings)
-│   ├── logo.svg             ← Creative Wain logo
-│   └── banner.svg           ← README banner
-├── flutter-app/lib/
-│   ├── models/              ← Dart data models
-│   ├── screens/             ← App screens
-│   ├── services/            ← Firebase services
-│   └── widgets/             ← Reusable components
-├── admin-dashboard/src/     ← React admin panel
-├── firebase/
-│   ├── firestore-schema.md  ← Full DB schema
-│   └── firestore-rules/     ← Security rules
-└── README.md
-```
-
----
-
-## Quick Start
+## Run it
 
 ```bash
-# Demo (instant)
-open https://siteq8.github.io/Wain
-
-# Flutter
-cd flutter-app && flutter pub get && flutter run
-
-# Admin
-cd admin-dashboard && npm install && npm run dev
-
-# Firebase
-firebase init firestore
+git clone https://github.com/SiteQ8/Wain.git
+cd Wain
+python3 -m http.server 8000 --directory docs
 ```
 
----
+Then open http://localhost:8000. There is nothing to build or install.
 
-## Design System
+## What is in the repository
 
-| Element | Value |
-|---------|-------|
-| Primary | `#6366f1` Indigo |
-| Cards | 16px radius, soft shadows |
-| Fonts | Inter (EN) + Tajawal (AR) |
-| Style | Pastel gradients, emoji icons |
-| Direction | RTL (AR) / LTR (EN) |
+| Path | What it holds |
+|------|---------------|
+| `docs/index.html`, `docs/app.js` | The parents' page |
+| `docs/admin.html`, `docs/admin.js` | The admin panel |
+| `docs/common.js`, `docs/style.css` | What the two pages share: drawings, language, wording of numbers and dates, colours |
+| `docs/data.js` | The sample data |
+| `firebase/firestore-schema.md` | Design of the database on Firestore |
+| `firebase/firestore-rules/firestore.rules` | A first draft of its access rules |
+| `flutter-app/lib/models/` | Dart models for places, bookings and users |
 
----
+## What is not built
 
-## Author
+There is no phone app, no server and no payment. The demo does not use Firebase, and the other folders under `flutter-app` and `admin-dashboard` are empty. The access rules have not been tested, so review them before they guard real data.
 
-<div align="center">
+<!-- about -->
+## About
 
-**Ali AlEnezi** · [@SiteQ8](https://github.com/SiteQ8) · [3li.info](https://3li.info)
+Wain is a demo of an app where parents in Kuwait look for a nursery, a summer club, an activity or a babysitter and book it, with an admin panel that approves or rejects the requests. It is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait. It shows a booking app from both sides before you build one. A request made on the parents’ page reaches the admin panel in the same tab, and the design of the database comes with it.
 
-📧 Site@hotmail.com · 🇰🇼 Kuwait
+<div dir="rtl">
+
+## عن الأداة
+
+وين نموذج لتطبيق يبحث فيه الأهالي في الكويت عن حضانة أو ناد صيفي أو نشاط أو مربية ثم يحجزون، ومعه لوحة إدارة تقبل الطلبات أو ترفضها.
+
+أعدها [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات في الكويت.
+
+يصلح لمن يريد أن يرى تطبيق حجز من جهتيه قبل أن يبنيه، فالطلب الذي تكتبه في صفحة الأهالي يصل إلى لوحة الإدارة في التبويب نفسه، ومعه تصميم قاعدة البيانات.
 
 </div>
+<!-- /about -->
+
+## Licence
+
+MIT, see [LICENSE](LICENSE).
