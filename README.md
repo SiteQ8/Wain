@@ -63,7 +63,7 @@ Then open http://localhost:8000. There is nothing to build or install.
 
 ## What is not built
 
-There is no phone app, no server and no payment. The demo does not use Firebase, and the other folders under `flutter-app` and `admin-dashboard` are empty. The access rules have not been tested, so review them before they guard real data.
+There is no phone app, no server and no payment. The demo does not use Firebase. The access rules have not been tested, so review them before they guard real data.
 
 <!-- about -->
 ## About
