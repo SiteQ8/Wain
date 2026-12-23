@@ -1,5 +1,4 @@
 /* The notice of a first visit and the tour of the page, in the colours of the tool. */
-@font-palette-values --guide { font-family: "Guide head"; override-colors: 0 #dc3b28, 1 #dc3b28, 3 #dc3b28; }
 @font-face{font-family:"Cairo";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/cairo-arabic-400-normal.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
 @font-face{font-family:"Cairo";font-style:normal;font-weight:600;font-display:swap;src:url("fonts/cairo-arabic-600-normal.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
 @font-face{font-family:"Cairo";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/cairo-arabic-700-normal.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
@@ -38,7 +37,7 @@ html[lang^='ar'] .sq:not([data-lang]) [data-l='en'], .sq[data-lang='ar'] [data-l
 .sq-notice::backdrop { background: var(--shade); }
 .sq-in { display: grid; gap: 14px; justify-items: start; padding: clamp(22px, 5vw, 36px); }
 .sq-in > img { display: block; width: 52px; height: 52px; }
-.sq-in h2, .sq-card h2 { font-family: 'Guide head', 'Guide text', sans-serif; font-weight: 900; font-palette: --guide; font-size: 1.5rem; line-height: 1.4; }
+.sq-in h2, .sq-card h2 { font-family: inherit; font-weight: 700; font-size: 1.5rem; line-height: 1.4; }
 .sq-in p, .sq-card p { color: var(--soft); }
 .sq-go { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; margin-top: 6px; }
 
