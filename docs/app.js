@@ -9,7 +9,6 @@ const TABS = [
 const tabOf = { place: 'places', book: 'places', booked: 'bookings' };
 
 // ---------- parts used in more than one place ----------
-const pictureBox = (l) => h('div', { class: `pic-box tint-${l.type}` }, picture(l.pic));
 const rating = (l) => h('p', { class: 'rating' }, picture('star'), h('strong', {}, String(l.rating)), h('span', { class: 'meta' }, count(l.reviews, 'review')));
 const where = (l) => pair(word(TYPES[l.type]), word(AREAS[l.area]));
 const toPlace = (l) => h('a', { href: `#place/${l.id}` }, word(l));
@@ -28,7 +27,7 @@ function saveButton(l) {
     const button = h('button', { type: 'button', class: 'save', 'aria-label': say(`احفظ ${word(l)}`, `Save ${word(l)}`), 'aria-pressed': String(isSaved(l)), on: { click: press } }, picture('heart'));
     return button;
 }
-const row = (l) => h('li', { class: 'row' }, pictureBox(l),
+const row = (l) => h('li', { class: 'row' },
     h('div', {}, h('h2', {}, toPlace(l)), h('p', { class: 'meta' }, where(l)), h('p', { class: 'meta' }, ages(l))),
     h('div', { class: 'side' }, h('p', { class: 'price' }, price(l.packs[0])), rating(l)),
     saveButton(l));
@@ -53,17 +52,17 @@ function home() {
         h('div', { class: 'hero' },
             h('div', {},
                 heading(say('وين تبي تروح؟', 'Where do you want to go?')),
-                h('p', { class: 'lead' }, say('حضانات ونواد صيفية وأنشطة ومربيات في الكويت، تقارن بينها ثم تحجز لطفلك.', 'Nurseries, summer clubs, activities and babysitters in Kuwait. Compare them, then book for your child.')),
+                h('p', { class: 'lead' }, say('اختر ما يناسب طفلك، والأماكن هنا مختلقة.', 'Pick what suits your child. The places here are made up.')),
                 h('form', { class: 'finder', on: { submit: search } },
                     field(say('النوع', 'Type'), type), field(say('المنطقة', 'Area'), area), field(say('عمر الطفل', 'Age of the child'), years),
                     h('button', { class: 'btn' }, say('ابحث', 'Search')))),
             h('ul', { class: 'kinds' }, Object.entries(TYPES).map(([key, t]) => h('li', {},
-                h('a', { href: `#places/${key}`, class: `tint-${key}` }, picture(t.pic),
-                    h('span', {}, h('strong', {}, word(t.many)), h('small', {}, count(shownListings().filter((l) => l.type === key).length, key === 'sitter' ? 'sitter' : 'place')))))))),
+                h('a', { href: `#places/${key}` }, h('strong', {}, word(t.many)),
+                    h('small', {}, count(shownListings().filter((l) => l.type === key).length, key === 'sitter' ? 'sitter' : 'place'))))))),
         featured.length > 0 && h('section', { class: 'featured' },
             h('div', { class: 'head' }, h('h2', {}, say('أماكن مميزة', 'Featured places')), h('a', { href: '#places' }, say('كل الأماكن', 'All places'))),
-            h('div', { class: 'tiles' }, featured.map((l) => h('article', { class: 'tile' }, pictureBox(l),
-                h('div', {}, h('h3', {}, toPlace(l)), h('p', { class: 'meta' }, where(l)), h('p', { class: 'price' }, price(l.packs[0])), rating(l)))))),
+            h('div', { class: 'tiles' }, featured.map((l) => h('article', { class: 'tile' },
+                h('h3', {}, toPlace(l)), h('p', { class: 'meta' }, where(l)), h('p', { class: 'price' }, price(l.packs[0])), rating(l))))),
         h('div', { class: 'offer' },
             h('div', {}, h('h2', {}, say('خصم 25% على النوادي الصيفية', '25% off the summer clubs')),
                 h('p', {}, say('اكتب الرمز SUMMER25 في صفحة الحجز ليحسب لك الخصم.', 'Enter the code SUMMER25 when you book, and it comes off the price.'))),
@@ -130,7 +129,7 @@ function place(id) {
     return [
         h('a', { class: 'back', href: '#places' }, say('رجوع إلى الأماكن', 'Back to the places')),
         h('div', { class: 'split' },
-            h('div', {}, pictureBox(l),
+            h('div', {},
                 h('div', { class: 'head' }, h('div', {}, heading(word(l)), h('p', { class: 'meta' }, where(l)), rating(l)), saveButton(l)),
                 h('section', {}, h('p', {}, word(l.about))),
                 h('section', {}, h('dl', { class: 'facts' },
@@ -229,7 +228,7 @@ function bookings() {
     return [title, h('ul', {}, mine.map((b) => {
         const l = listing(b.listing);
         const kid = kidsOf(0)[b.kid];
-        const item = h('li', { class: 'booking' }, pictureBox(l),
+        const item = h('li', { class: 'booking' },
             h('div', {}, h('h2', {}, toPlace(l)), h('p', { class: 'meta' }, `${pair(word(l.packs[b.pick]), word(kid))}${say('، من ', ', from ')}${day(b.date)}`), h('p', { class: 'meta' }, say(`رقم الحجز ${b.no}`, `Booking ${b.no}`))),
             h('div', { class: 'side' }, h('p', { class: `state state-${b.state}` }, word(STATES[b.state])), h('p', { class: 'price' }, money(amount(b)))));
         if (['waiting', 'confirmed'].includes(b.state) && b.date > new Date()) {

@@ -1,70 +1,41 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+<!-- head -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
-<title>About Wain</title>
-<meta name="description" content="Wain is a demo of an app where parents in Kuwait look for a nursery, a summer club, an activity or a babysitter and book it, with an admin panel that approves or rejects the requests.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Wain | A booking app seen from both sides, as a prototype</title>
+<meta name="description" content="A prototype of an app where parents find a nursery or an activity and book it. Its places are made up.">
 <meta name="author" content="Ali AlEnezi">
 <link rel="canonical" href="https://siteq8.github.io/Wain/about/en/">
-<link rel="alternate" hreflang="en" href="https://siteq8.github.io/Wain/about/en/">
 <link rel="alternate" hreflang="ar" href="https://siteq8.github.io/Wain/about/">
+<link rel="alternate" hreflang="en" href="https://siteq8.github.io/Wain/about/en/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="About Wain">
-<meta property="og:description" content="Wain is a demo of an app where parents in Kuwait look for a nursery, a summer club, an activity or a babysitter and book it, with an admin panel that approves or rejects the requests.">
+<meta property="og:title" content="Wain | A booking app seen from both sides, as a prototype">
+<meta property="og:description" content="A prototype of an app where parents find a nursery or an activity and book it. Its places are made up.">
 <meta property="og:url" content="https://siteq8.github.io/Wain/about/en/">
-<meta property="og:image" content="https://siteq8.github.io/Wain/about/share.jpg">
+<meta property="og:image" content="https://siteq8.github.io/Wain/about/share-en.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/svg+xml" href="../mark.svg">
-<link rel="stylesheet" href="../about.css">
+<link rel="stylesheet" href="../page.css">
+<script src="../film.js" defer></script>
+<script src="../copy.js" defer></script>
+<!-- /head -->
 </head>
-<body>
-<a class="skip" href="#main">Skip to the content</a>
-<header class="top">
-  <div class="wrap">
-    <a class="mark" href="../../"><img src="../mark.svg" width="44" height="44" alt=""><span>Wain</span></a>
-    <div class="ends">
-      <a class="lang" href="../" lang="ar" hreflang="ar">العربية</a>
-      <a class="open" href="../../">Open the demo</a>
-    </div>
-  </div>
-</header>
-<main id="main">
-  <section class="head">
-    <div class="wrap">
-      <div class="say">
-        <h1>About <span class="name">Wain</span></h1>
-        <p class="lead">Wain is a demo of an app where parents in Kuwait look for a nursery, a summer club, an activity or a babysitter and book it, with an admin panel that approves or rejects the requests.</p>
-        <p class="lead">The demo shows a booking app from both sides before you build one. A request made on the parents’ page reaches the admin panel in the same tab, and the design of the database is kept with the code.</p>
-        <p class="actions"><a class="btn" href="../../">Open the demo</a></p>
-      </div>
-      <div class="stage alone">
-        <a class="screen" href="../../" tabindex="-1" aria-hidden="true"><img src="../shot-en.webp" width="1200" height="750" alt=""></a>
-      </div>
-    </div>
-  </section>
-  <section class="who" aria-labelledby="author">
-    <div class="wrap">
-      <div class="who-head">
-        <img class="who-face" src="../author.webp" width="440" height="440" alt="Ali AlEnezi" loading="lazy">
-        <h2 id="author">Ali AlEnezi</h2>
-        <p>Senior security architect in Kuwait</p>
-        <p><a href="https://3li.info" rel="author" dir="ltr">3li.info</a></p>
-      </div>
-      <dl class="who-facts"><div><dt>Security architecture</dt><dd>Leads security architecture at one of the largest financial institutions in Kuwait.</dd></div><div><dt>Committees</dt><dd>Chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.</dd></div><div><dt>Board</dt><dd>A former board member of one of the largest information technology companies in Kuwait.</dd></div><div><dt>Education</dt><dd>Two master’s degrees from Kuwait University, in information technology and in library and information science.</dd></div><div><dt>Research</dt><dd><a href="https://www.researchgate.net/publication/384449388">Published papers on applying security controls in Kuwait.</a></dd></div><div><dt>Tools</dt><dd><a href="https://github.com/SiteQ8">Cybersecurity tools for the Arabian Gulf, with their code on GitHub.</a></dd></div></dl>
-    </div>
-  </section>
+<body class="f-app">
+<a class="skip" href="#both">Skip to the booking from both sides</a>
+<header class="bar"><div class="wrap"><a class="who" href="https://github.3li.info/"><span class="by">Tools by&nbsp;</span>Ali AlEnezi</a><nav><a class="code" href="https://github.com/SiteQ8/Wain">Code</a><a href="../" lang="ar" hreflang="ar">العربية</a><a class="go" href="../../">Open it</a></nav></div></header>
+<main>
+<div class="wrap hero"><div><h1>Wain</h1><p class="ask">How do you find a nursery for a <span class="nb">three-year-old</span>, and what does the manager see when you ask for a place? I built this prototype to see both sides. Its search and booking work. Its places are made up.</p></div><div class="doors"><a class="btn" href="../../">The parents’ page</a><a class="btn line" href="../../admin.html">The admin panel</a></div>
+<figure class="film"><video src="../flow-en.mp4" poster="../flow-en.jpg" data-phone="../flow-en-phone" width="1600" height="1056" loop muted playsinline preload="metadata" aria-label="Ten seconds of Wain: a search for a nursery for a three-year-old, a booking at one of them, its approval in the admin panel, and the word Confirmed on the page of the parent"></video><button type="button" hidden></button><figcaption>Um Yousef looks for a nursery for Maryam and books it. The manager approves the request, and her own page says “Confirmed”.</figcaption></figure></div>
+<section class="s wrap" id="both"><h2>Between “Book” and “Confirmed” a person decides</h2><p>This is booking 1013 from the first search to the answer. On one side is what Um Yousef does, on the other what the manager sees, and between them the state of the booking, which both of them read.</p><ol class="lanes"><li class="ph pa"><p class="st">No booking yet</p><div class="me"><h3>Um Yousef, on the parents’ page</h3><ul><li><p><b>Looks</b>For a nursery that takes a child of three. Four of the 15 places are left.</p></li><li><p><b>Chooses</b>Sprout Nursery, a full day for Maryam, 200 KD a month.</p></li><li><p><b>Confirms</b>The booking gets the number 1013.</p></li></ul></div><div class="of"><h3>The manager, in the admin panel</h3><p>Sees nothing of this. Three earlier requests are waiting.</p></div></li><li class="ph pb"><p class="st">Waiting for approval</p><div class="me"><h3>Um Yousef, on the parents’ page</h3><ul><li><p><b>Waits</b>Her bookings say “Waiting for approval”, and she can still cancel.</p></li></ul></div><div class="of"><h3>The manager, in the admin panel</h3><ul><li><p><b>Finds 1013 at the top</b>Um Yousef, Maryam who is 3, the first day, 200 KD.</p></li><li><p><b>Decides</b>If the answer is no, her page says “Rejected”.</p><div class="two-b" aria-hidden="true"><span>Approve</span><span>Reject</span></div></li></ul></div></li><li class="ph pc"><p class="st">Confirmed</p><div class="me"><h3>Um Yousef, on the parents’ page</h3><ul><li><p><b>Reads the answer</b>She can cancel until the first day.</p></li></ul></div><div class="of"><h3>The manager, in the admin panel</h3><p>1013 leaves the list, and three are left.</p></div></li></ol></section>
+<section class="s wrap two"><h2>Six things the panel changes on the parents’ page</h2><div class="scroll"><table class="tab stack both"><thead><tr><th scope="col">In the admin panel</th><th scope="col">On the parents’ page</th></tr></thead><tbody><tr><th scope="row">Hide a place</th><td data-h="On the parents’ page">It is gone from the first page, the search and the saved places.</td></tr><tr><th scope="row">Feature a place</th><td data-h="On the parents’ page">It stands on the first page.</td></tr><tr><th scope="row">Show a review</th><td data-h="On the parents’ page">It appears on the page of its place. Until then only the manager reads it.</td></tr><tr><th scope="row">Add a discount code</th><td data-h="On the parents’ page">It works on the next booking.</td></tr><tr><th scope="row">Turn off cash</th><td data-h="On the parents’ page">The choice is gone from the booking form.</td></tr><tr><th scope="row">Block an account</th><td data-h="On the parents’ page">Its owner can sign in but not book.</td></tr></tbody></table></div></section>
+<section class="s wrap two"><h2>One code of four works on this booking</h2><div><p>This is what the prototype answers when Um Yousef tries each of its codes.</p><div class="scroll"><table class="tab stack code"><thead><tr><th scope="col">Code</th><th scope="col">What the prototype says</th></tr></thead><tbody><tr><th scope="row">WAIN10</th><td data-h="What the prototype says">“10% off the price.” The booking costs 180 KD instead of 200 KD.</td></tr><tr><th scope="row">SUMMER25</th><td data-h="What the prototype says"><span class="no">“This code is for the summer clubs only.”</span></td></tr><tr><th scope="row">NEWUSER</th><td data-h="What the prototype says"><span class="no">“This code is for the first booking of an account, and yours has earlier bookings.”</span></td></tr><tr><th scope="row">FIRST50</th><td data-h="What the prototype says"><span class="no">“This code has ended.”</span></td></tr></tbody></table></div></div></section>
+<section class="s wrap three"><div><h2>What works</h2><ul class="rows"><li>The search by type, area, age and transport, and the order by price or rating.</li><li>The booking from start to end, with its approval or rejection in the panel.</li><li>Arabic and English on every screen.</li></ul></div><div><h2>What I made up</h2><ul class="rows"><li>The fifteen places, with their names, addresses, prices and ratings.</li><li>The parents, their children, their bookings and their reviews.</li><li>Signing in and paying. Any 8 digits will do, and nothing is charged.</li></ul></div><div><h2>What is not built</h2><ul class="rows"><li>The phone app and the server.</li><li>The database. There is a design for Firestore and a draft of its access rules that has not been tested, so review it before it guards real data.</li></ul></div></section>
+<section class="s wrap two try"><h2>Try it from both sides</h2><div><p>Book any place, then open the admin panel in the same tab and approve your own request. You need no account: one button takes you in as Um Yousef. Close the tab and everything is as it was.</p><div class="doors"><a class="btn" href="../../">The parents’ page</a><a class="btn line" href="../../admin.html">The admin panel</a></div></div></section>
 </main>
-<footer class="foot">
-  <div class="wrap">
-    <div><h2>Disclaimer</h2><p>Wain is independent work by Ali AlEnezi. It is a demo and not a service: the places, people and prices are made up, and no booking, payment or message is sent.</p></div>
-    <ul>
-      <li><a href="../../">Home</a></li>
-      <li><a href="https://github.com/SiteQ8/Wain">Code on GitHub</a></li>
-      <li><a href="https://github.3li.info">All the tools</a></li>
-    </ul>
-  </div>
-</footer>
+<footer class="foot"><div class="wrap"><div><p>Wain means “where” in Kuwait. It is the work of <a href="https://3li.info">Ali AlEnezi</a>, a senior security architect in Kuwait and the author of <a href="https://cyberingulf.3li.info/">Cybersecurity in the Gulf</a>.</p><p>It is a prototype and not a service. No booking, payment or message leaves it.</p></div><ul><li><a href="https://github.com/SiteQ8/Wain">Code on GitHub</a></li><li><a href="https://github.3li.info/">My other tools</a></li></ul></div></footer>
 </body>
 </html>

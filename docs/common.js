@@ -2,23 +2,7 @@
 // the wording of numbers and dates, and what the visitor changed in this tab.
 
 // ---------- drawings ----------
-// 96 by 96, lines in the colour of the text, the class f is the filled part
-const PICTURES = {
-    club: '<circle cx="48" cy="40" r="13" class="f"/><path d="M48 12v7M20 40h7M69 40h7M28.2 20.2l5 5M67.8 20.2l-5 5M12 66c6-5 12-5 18 0s12 5 18 0 12-5 18 0 12 5 18 0M12 80c6-5 12-5 18 0s12 5 18 0 12-5 18 0 12 5 18 0"/>',
-    blocks: '<rect x="16" y="50" width="30" height="30" rx="4" class="f"/><rect x="50" y="50" width="30" height="30" rx="4"/><rect x="33" y="16" width="30" height="30" rx="4"/><circle cx="48" cy="31" r="6.5" class="f"/><path d="M57 71l8-13 8 13zM25 65h12"/>',
-    ball: '<circle cx="48" cy="48" r="32"/><path d="M48 34l13 9.5-5 15.5H40l-5-15.5z" class="f"/><path d="M48 34V17M61 43.5l17-5M56 59l10 14M40 59L30 73M35 43.5l-17-5"/>',
-    care: '<circle cx="38" cy="25" r="10" class="f"/><path d="M20 80V59c0-10 8-17 18-17s18 7 18 17"/><circle cx="67" cy="50" r="7.5" class="f"/><path d="M54 80v-8c0-7 5-11 13-11s13 4 13 11v8M14 80h68"/>',
-    swim: '<circle cx="68" cy="36" r="8.5" class="f"/><path d="M18 52l22-19 18 17M12 64c6-5 12-5 18 0s12 5 18 0 12-5 18 0 12 5 18 0M12 78c6-5 12-5 18 0s12 5 18 0 12-5 18 0 12 5 18 0"/>',
-    tent: '<path d="M48 24L14 78h68z"/><path d="M48 46L34 78h28z" class="f"/><path d="M48 24V11h13l-4 4.5 4 4.5H48"/>',
-    sprout: '<path d="M48 80V46"/><path d="M48 50c0-14 10-25 28-25 0 17-10 27-28 25z" class="f"/><path d="M48 62c0-12-9-20-25-20 0 14 9 22 25 20zM26 80h44"/>',
-    robot: '<rect x="22" y="34" width="52" height="40" rx="8"/><path d="M48 34V23"/><circle cx="48" cy="17" r="5.5" class="f"/><circle cx="38" cy="51" r="4.5" class="f"/><circle cx="58" cy="51" r="4.5" class="f"/><path d="M39 63h18M22 47h-8v14h8M74 47h8v14h-8"/>',
-    paint: '<path d="M50 17c-20 0-36 13-36 31s15 31 32 31c6 0 7.5-4 5.5-8.5s0-9 6.5-9h8c11 0 17-6 17-15C83 30 69 17 50 17z"/><circle cx="33" cy="46" r="5" class="f"/><circle cx="45" cy="32" r="5" class="f"/><circle cx="62" cy="35" r="5" class="f"/>',
-    medal: '<path d="M34 14l9 25M62 14l-9 25M34 14h28"/><circle cx="48" cy="59" r="20.5" class="f"/><path d="M48 49v20M41 53l7-4"/>',
-    crown: '<path d="M16 68V32l17 15 15-24 15 24 17-15v36z" class="f"/><path d="M16 79h64"/>',
-    pot: '<path d="M20 44h56v20a16 16 0 0 1-16 16H36a16 16 0 0 1-16-16z" class="f"/><path d="M13 44h70M20 55h-7M76 55h7M39 34c-4-5 4-8 0-14M56 34c-4-5 4-8 0-14"/>',
-    stage: '<path d="M38 71V27l34-8v44M38 40l34-8"/><circle cx="29.5" cy="71" r="8.5" class="f"/><circle cx="63.5" cy="63" r="8.5" class="f"/>',
-    bird: '<path d="M18 52c0-16 13-28 29-28 11 0 18 5 21 13l14 5-12 6c-1 17-13 26-28 26-14 0-24-8-24-22z"/><circle cx="57" cy="40" r="2.5"/><path d="M29 52c3 11 14 15 26 9-2-7-10-10-26-9z" class="f"/><path d="M41 74v8M51 74v8"/>'
-};
+// 24 by 24, lines in the colour of the text, the class f is a filled part
 const ICONS = {
     home: '<path d="M4 11.5 12 5l8 6.5V20h-5.5v-5h-5v5H4z"/>',
     search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
@@ -30,10 +14,10 @@ const ICONS = {
 };
 const picture = (name) => {
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    svg.setAttribute('viewBox', PICTURES[name] ? '0 0 96 96' : '0 0 24 24');
-    svg.setAttribute('class', PICTURES[name] ? 'pic' : 'icon icon-' + name);
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('class', 'icon icon-' + name);
     svg.setAttribute('aria-hidden', 'true');
-    svg.innerHTML = PICTURES[name] || ICONS[name];
+    svg.innerHTML = ICONS[name];
     return svg;
 };
 

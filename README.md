@@ -1,25 +1,18 @@
-<!-- logo -->
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/about/logo-dark.svg">
-    <img src="docs/about/logo.svg" height="84" alt="Wain">
-  </picture>
-</p>
-<!-- /logo -->
+# <img src="docs/about/mark.svg" width="36" height="36" alt="" align="center"> Wain
 
-# Wain
+<!-- film -->
+![Ten seconds of Wain: a search for a nursery for a three-year-old, a booking at one of them, its approval in the admin panel, and the word Confirmed on the page of the parent](docs/about/flow-en.gif)
 
-A working demo of an app where parents in Kuwait find a nursery, a summer club, an activity or a babysitter and book it. It runs in the browser, in Arabic and English, with an admin panel on the other side.
+A prototype of an app where parents find a nursery or an activity and book it. Its places are made up.
 
-Try it: https://siteq8.github.io/Wain/
+**[Open it](https://siteq8.github.io/Wain/)** | [How it works](https://siteq8.github.io/Wain/about/en/) | [بالعربية](#بالعربية)
+<!-- /film -->
 
-![The first screen, with the search, the four types and the featured places](docs/about/shot-en.webp)
+It has two pages. On one a parent looks for a nursery, a summer club, an activity or a babysitter and books it, and on the other the office approves the request or rejects it. I built it to see what each of the two sees before anybody builds the real app. It runs in the browser, in Arabic and English.
 
 ## Demo data
 
 Every place, person, price, rating and booking in the demo is made up, and there are no phone numbers. No booking, payment or message is sent, and nothing you type leaves the browser.
-
-بيانات تجريبية: كل مكان وشخص وسعر وتقييم وحجز في النموذج وهمي، ولا أرقام هواتف فيه، ولا يرسل منه حجز ولا مبلغ ولا رسالة، ولا يخرج ما تكتبه من المتصفح.
 
 ## What you can try
 
@@ -57,6 +50,7 @@ Then open http://localhost:8000. There is nothing to build or install.
 | `docs/admin.html`, `docs/admin.js` | The admin panel |
 | `docs/common.js`, `docs/style.css` | What the two pages share: drawings, language, wording of numbers and dates, colours |
 | `docs/data.js` | The sample data |
+| `docs/about/` | The page that explains the prototype, with its films, drawings and fonts |
 | `firebase/firestore-schema.md` | Design of the database on Firestore |
 | `firebase/firestore-rules/firestore.rules` | A first draft of its access rules |
 | `flutter-app/lib/models/` | Dart models for places, bookings and users |
@@ -66,19 +60,29 @@ Then open http://localhost:8000. There is nothing to build or install.
 There is no phone app, no server and no payment. The demo does not use Firebase. The access rules have not been tested, so review them before they guard real data.
 
 <!-- about -->
-## About
+## The author
 
-Wain is a demo of an app where parents in Kuwait look for a nursery, a summer club, an activity or a babysitter and book it, with an admin panel that approves or rejects the requests. It is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait. The demo shows a booking app from both sides before you build one. A request made on the parents’ page reaches the admin panel in the same tab, and the design of the database is kept with the code.
+Wain is the work of [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait. [My other tools](https://github.3li.info/)
 
 <div dir="rtl">
 
-## عن الأداة
+## بالعربية
 
-وين نموذج لتطبيق يبحث فيه الأهالي في الكويت عن حضانة أو ناد صيفي أو نشاط أو مربية ثم يحجزون، وله لوحة إدارة تقبل الطلبات أو ترفضها.
+<!-- film-ar -->
+![عشر ثوان من وين: بحث عن حضانة لطفلة عمرها 3 سنوات، ثم حجز في إحداها، ثم قبول الطلب من لوحة الإدارة، ثم كلمة مؤكد في صفحة الأم](docs/about/flow.gif)
 
-الأداة من إعداد [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات في الكويت.
+نموذج لتطبيق يبحث فيه الأهل عن حضانة أو نشاط لأطفالهم ثم يحجزون، وأماكنه مختلقة.
 
-يصلح هذا النموذج لمن يريد أن يرى تطبيق حجز من جهتيه قبل أن يبنيه، فالطلب الذي تكتبه في صفحة الأهالي يصل إلى لوحة الإدارة في التبويب نفسه، وتصميم قاعدة البيانات محفوظ مع الشيفرة.
+**[افتحها](https://siteq8.github.io/Wain/)** | [شرحها](https://siteq8.github.io/Wain/about/)
+<!-- /film-ar -->
+
+للنموذج صفحتان، في الأولى يبحث الأهل عن حضانة أو ناد صيفي أو نشاط أو مربية ثم يحجزون، وفي الثانية لوحة الإدارة التي تقبل الطلب أو ترفضه، وما يتغير في إحداهما يظهر في الأخرى ما دامتا في تبويب واحد.
+
+كل مكان وشخص وسعر وتقييم وحجز فيه مختلق، ولا يرسل منه حجز ولا مبلغ ولا رسالة، وما تكتبه يبقى في متصفحك.
+
+لم يبن له تطبيق للهاتف ولا خادم، وفي المستودع تصميم قاعدة البيانات على Firestore ومسودة تحدد من يقرأ فيها ومن يكتب، ولم تختبر هذه المسودة بعد.
+
+وين من عمل [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات في الكويت، و[هذه بقية أدواتي](https://github.3li.info/ar/).
 
 </div>
 <!-- /about -->
